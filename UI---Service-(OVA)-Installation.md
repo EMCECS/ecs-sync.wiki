@@ -17,5 +17,6 @@ The installation scripts will install a number of dependencies, including Sqlite
   * At some point, you will be guided through the mysql_secure_installation script.  There is no root password by default; you should set one.
   * Remember your mySQL root password so that you can enter it when prompted later.
 1. Run the ecs-sync install script.
+  * This will install the ecs-sync and ecs-sync-ui services.  If you are running 2.1 in CLI-only, you can skip this step.
   * As root, from within the distribution folder, run script/ova/install.sh.
 1. Install the CAS SDK for CAS migrations.
