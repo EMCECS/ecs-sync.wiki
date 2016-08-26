@@ -10,7 +10,7 @@ The installation scripts will install a number of dependencies, including Sqlite
   * Ideally, the VM should have 8 vCores and 16GB memory, but the biggest requirement is to maximize the network pipe to both the source and the target.
   * Our internal OVA uses CentOS 7 minimal.
 1. Upload the ecs-sync distribution zip and UI jar file to the VM.
-  * Get these files from the latest release page here.
+  * Get these files from the latest release page [here](https://github.com/EMCECS/ecs-sync/releases).
   * Unzip the distribution zip (after which you can delete the zip file), then move the UI jar into the folder that was created (next to the ecs-sync jar).
 1. Run the OS configuration script.
   * As root, change CWD to the distribution folder and run script/ova/configure-centos.sh.
