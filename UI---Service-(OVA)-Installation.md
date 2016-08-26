@@ -6,6 +6,8 @@ As you can see, the 2.1 UI was designed to support a single use-case of syncing 
 
 The installation scripts will install a number of dependencies, including Sqlite, MariaDB (OSS mySQL), Java, some standard analysis tools, the CAS SDK, etc.  The procedure for preparing a VM and running these scripts is outlined below.
 
-1. Create a 64-bit Linux VM (CentOS or RHEL 6.4+ is supported).  Our internal OVA uses CentOS 7 minimal.  Ideally, the VM should have 8 vCores and 16GB memory, but the biggest requirement is to maximize the network pipe to both the source and the target.
+1. Create a 64-bit Linux VM (CentOS or RHEL 6.4+ is supported).
+  * Ideally, the VM should have 8 vCores and 16GB memory, but the biggest requirement is to maximize the network pipe to both the source and the target.
+  * Our internal OVA uses CentOS 7 minimal.
 1. Upload the ecs-sync distribution zip and UI jar file (from the release page here) to the VM.  Unzip the distribution zip (after which you can delete the zip file), then move the UI jar into the folder that was created (next to the ecs-sync jar).
 1. As root, change CWD to the distribution folder and run script/ova/configure-centos.sh.  At some point, you will be guided through the mysql_secure_installation script.  There is no root password by default; you should set one.  Just remember it so that you can enter it when prompted later.
