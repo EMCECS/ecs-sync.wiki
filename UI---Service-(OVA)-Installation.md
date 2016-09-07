@@ -27,4 +27,4 @@ The installation scripts will install a number of dependencies, including Sqlite
   * This is just a self-executing jar file, so place it in an accessible location on the VM.
 
 ## Updates and vulnerabilities
-Note that our pre-built OVA releases are based on CenOS minimal and, prior to release, are updated with the latest OS patches.  However, it's to be expected that there will always be some updates made available between release and deployment.  With this in mind, you are encouraged to always `sudo yum update` after deployment to avoid any vulnerability exposure in a production environment.
+Note that our pre-built OVA releases are based on CentOS minimal and, prior to release, are updated with the latest OS patches.  However, there will always be some updates made available between release and deployment time.  With this in mind, you are encouraged to always `sudo yum update` after deployment to avoid any vulnerability exposure in a production environment.
