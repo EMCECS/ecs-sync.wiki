@@ -4,7 +4,7 @@ The 3.0 OVA comes with ecs-sync installed and running as a service.  To start a 
 
 ```ecs-sync-ctl --submit <config-file>.xml```
 
-Where <config-file>.xml is your configuration XML file.  Note that the XML format has drastically changed in 3.0 given the new universal configuration model.  There are several sample XML files in ~ecssync/ecs-sync-3.0-beta.2/sample/ you can use as a guide.
+Where \<config-file\>.xml is your configuration XML file.  Note that the XML format has drastically changed in 3.0 given the new universal configuration model.  There are several sample XML files in ~ecssync/ecs-sync-3.0-beta.2/sample/ you can use as a guide.
 
 The above command will return a job ID.  It's important to keep track of this ID so you don't confuse this job with another.
 
@@ -24,7 +24,7 @@ To list detailed status of a specific job, use the --status command:
 
 ```ecs-sync-ctl --status <job-id>```
 
-Where <job-id> is the job ID of the job.
+Where \<job-id\> is the job ID of the job.
 
 # Changing Thread Count
 
@@ -32,7 +32,7 @@ To change thread count use the --set-threads command:
 
 ```ecs-sync-ctl --set-threads <job-id> --threads 32```
 
-The above will set the thread count to 32 for the <job-id> job.  Note that changing thread counts happens gracefully, so if you reduce the thread count, running threads are allowed to finish their transfers before being shut down.
+The above will set the thread count to 32 for the \<job-id\> job.  Note that changing thread counts happens gracefully, so if you reduce the thread count, running threads are allowed to finish their transfers before being shut down.
 
 # Pausing/Resuming/Stopping
 
