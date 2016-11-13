@@ -1,6 +1,16 @@
+# Starting the ecs-sync service
+
+The 3.0 OVA comes with ecs-sync installed and running as a service. However, if you're **not** using the OVA, you need to start ecs-sync in REST mode so you can submit jobs via XML configuration file.  To do this, simply run the jar like so:
+
+```java -jar ecs-sync-3.0.jar --rest-only```
+
+**Note:** only one instance of ecs-sync should be running at a time.  To be sure you're not running more than one, check for existing instances with ps:
+
+```ps -ef | grep java | grep ecs-sync```
+
 # Starting a Sync
 
-The 3.0 OVA comes with ecs-sync installed and running as a service.  To start a sync, you should login as root (or ecssync and sudo su -), then run the following:
+To start a sync, you should login as root (or ecssync and sudo su -), then run the following:
 
 ```ecs-sync-ctl --submit <config-file>.xml```
 
@@ -10,7 +20,7 @@ The above command will return a job ID.  It's important to keep track of this ID
 
 Coming soon, we will have an XML configuration generator, where you pick your plugins and it will generate a template XML file with all available options set to defaults and comments to describe them.
 
-Note that all of the commands on this page should be run as root.  This is only because the current release of the OVA configures root's path to make these commands easier to run.
+Note that all of the commands on this page should be run as root.  This is only because the current release of the OVA configures root's path to make these commands easier to run.  However, if you are not using the OVA, you can run these commands as any user; just be aware that you will not have the scripts in your path.  The scripts are located in the ova/bin/ directory of the distribution.
 
 # Checking status
 
