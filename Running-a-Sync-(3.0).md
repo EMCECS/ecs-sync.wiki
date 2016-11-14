@@ -2,7 +2,9 @@
 
 The 3.0 OVA comes with ecs-sync installed and running as a service. However, if you're **not** using the OVA, you need to start ecs-sync in REST mode so you can submit jobs via XML configuration file.  To do this, simply run the jar like so:
 
-```java -jar ecs-sync-3.0.jar --rest-only```
+```nohup java -jar ecs-sync-3.0.jar --rest-only > /var/log/ecs-sync.log &```
+
+This will start ecs-sync in the background in REST mode detached from the current console (it will still run after you exit the shell).  The logs will go to `/var/log/ecs-sync.log` (it's also a good idea to rotate this via logrotated).
 
 **Note:** only one instance of ecs-sync should be running at a time.  To be sure you're not running more than one, check for existing instances with ps:
 
