@@ -1,6 +1,6 @@
 # Starting the ecs-sync service
 
-The 3.0 OVA comes with ecs-sync installed and running as a service. However, if you're **not** using the OVA, you need to start ecs-sync in REST mode so you can submit jobs via XML configuration file.  The best way is to [install it as a service](Service-Installation) (the same way the OVA is configured).  If that's not an option, you can also manually start the service to run in the background.  To do this, simply run the following:
+The [3.0 OVA](https://object.ecstestdrive.com/share/ECS-Sync%20OVA%20-%203.0.ova?AWSAccessKeyId=130820690509421904%40ecstestdrive.emc.com&Expires=1510776753&Signature=EwJ0JzMLYg6t4LjWFKJsNhOvSpk%3D) comes with ecs-sync installed and running as a service. However, if you're **not** using the OVA, you need to start ecs-sync in REST mode so you can submit jobs via XML configuration file.  The best way is to [install it as a service](Service-Installation) (the same way the OVA is configured).  If that's not an option, you can also manually start the service to run in the background.  To do this, simply run the following:
 
 ```nohup java -jar ecs-sync-3.0.jar --rest-only > /var/log/ecs-sync.log &```
 
@@ -12,7 +12,7 @@ This will start ecs-sync in the background in REST mode detached from the curren
 
 # Starting a Sync
 
-To start a sync, you should login as root (or ecssync and sudo su -), then run the following:
+To start a sync, you should run the following:
 
 ```ecs-sync-ctl --submit <config-file>.xml```
 
@@ -22,7 +22,7 @@ The above command will return a job ID.  It's important to keep track of this ID
 
 Coming soon, we will have an XML configuration generator, where you pick your plugins and it will generate a template XML file with all available options set to defaults and comments to describe them.
 
-Note that all of the commands on this page should be run as root.  This is only because the current release of the OVA configures root's path to make these commands easier to run.  However, if you are not using the OVA, you can run these commands as any user; just be aware that you will not have the scripts in your path.  The scripts are located in the ova/bin/ directory of the distribution.
+Note that all of the commands on this page assume you are using the OVA, which has a pre-configured path to make these commands easier to run.  However, if you are not using the OVA, be aware that you will not have the scripts in your path.  The scripts are located in the ova/bin/ directory of the distribution.
 
 # Checking status
 
