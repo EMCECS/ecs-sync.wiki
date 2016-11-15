@@ -16,7 +16,7 @@ To start a sync, you should run the following:
 
 ```ecs-sync-ctl --submit <config-file>.xml```
 
-Where \<config-file\>.xml is your configuration XML file.  Note that the XML format has drastically changed in 3.0 given the new universal configuration model.  There are several sample XML files in ~ecssync/ecs-sync-3.0-beta.2/sample/ you can use as a guide.
+Where \<config-file\>.xml is your configuration XML file.  Note that the XML format has drastically changed in 3.0 given the new universal configuration model.  There are several sample XML files [here on github](https://github.com/EMCECS/ecs-sync/tree/master/sample) or on the OVA in ~ecssync/ecs-sync-3.0-beta.2/sample/. Use these as a guide.
 
 The above command will return a job ID.  It's important to keep track of this ID so you don't confuse this job with another.
 
