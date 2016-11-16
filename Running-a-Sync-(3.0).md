@@ -29,6 +29,7 @@ Note that all of the commands on this page assume you are using the OVA, which h
 You can also execute a sync in a separate process by passing CLI arguments directly to the ecs-sync jar.  Prior to 3.0, this was the standard method of executing most syncs.  Note that when running in a separate process, when the sync completes, the REST server dies, so you lose the ability to query status info (you will have to check the log file to see the results of the sync).
 
 To run a sync with an XML configuration via the CLI:
+
 ```nohup java -jar ecs-sync-3.0.jar --xml-config <config-file>.xml > <log-file>.log &```
 
 You can also pass the entire configuration as CLI parameters instead of using an XML file.  Please refer to the [full CLI syntax](CLI-Syntax-(3.0)) for all available options.
