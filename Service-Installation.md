@@ -12,14 +12,14 @@ The installation scripts will install a number of dependencies, including Sqlite
 1. Upload the ecs-sync distribution zip and UI jar file to the VM.
   * Get these files from the latest release page [here](https://github.com/EMCECS/ecs-sync/releases).
   * Unzip the distribution zip (after which you can delete the zip file), then move the UI jar into the folder that was created (next to the ecs-sync jar).
-1. Update installed packages to latest version: _sudo yum update_
+1. Update installed packages to latest version: `sudo yum update`
 1. Run the OS configuration script.
-  * As root, change CWD to the distribution folder and run script/ova/configure-centos.sh.
-  * At some point, you will be guided through the mysql_secure_installation script.  There is no root password by default; you should set one.
+  * As root, change CWD to the distribution folder and run `ova/configure-centos.sh`.
+  * At some point, you will be guided through the `mysql_secure_installation` script.  There is no root password by default; you should set one.
   * Remember your mySQL root password so that you can enter it when prompted later.
 1. Run the ecs-sync install script.
   * This will install the ecs-sync and ecs-sync-ui services.  If you are running 2.1 in CLI-only, you can skip this step.
-  * As root, from within the distribution folder, run script/ova/install.sh.
+  * As root, from within the distribution folder, run `ova/install.sh`.
 1. If you are performing any CAS migrations, install the [CAS SDK](https://developer-content.emc.com/downloads/centera/download.htm).
 1. If you are writing to a filesystem (NFS, SMB, etc.), install [iozone](http://www.iozone.org/) to test write performance.
   * You should build an RPM from the SRPM, since there is no published package available for RedHat.
