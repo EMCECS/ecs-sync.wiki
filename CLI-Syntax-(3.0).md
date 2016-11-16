@@ -2,7 +2,9 @@ The following is the complete syntax of the CLI arguments for 3.0.  Note that yo
 ```java -jar ecs-sync-3.0.jar --help```
 
 Full 3.0 CLI syntax:
-```EcsSync v3.0
+
+```
+EcsSync v3.0
 usage: java -jar ecs-sync.jar -source <source-uri> [-filters
             <filter1>[,<filter2>,...]] -target <target-uri> [options]
 Common options:
@@ -693,4 +695,5 @@ Restore File Attributes (restore-file-attributes)
 Shell Command Filter (shell-command)
     Executes a shell command after each successful transfer. The command will
     be given two arguments: the source identifier and the target identifier
-    --shell-command <path-to-command>   The shell command to execute```
+    --shell-command <path-to-command>   The shell command to execute
+```
