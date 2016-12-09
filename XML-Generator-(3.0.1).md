@@ -2,7 +2,7 @@ There is now a new XML generator you can use to generate XML templates for the p
 
 The new generator is part of the ecs-sync-ctl tool and invoked like so:
 
-{code}
+```
 usage: java -jar ecs-sync-ctl-{version}.jar --xml-gen <output-file>
        [--xml-comments] [--xml-source <source-prefix>] [--xml-filters
        <filter-list>]  [--xml-target <target-prefix>]
@@ -19,4 +19,4 @@ usage: java -jar ecs-sync-ctl-{version}.jar --xml-gen <output-file>
     --xml-target <target-prefix>    The prefix for the storage plugin to
                                     use as the target in the generated
                                     config file
-{code}
+```
