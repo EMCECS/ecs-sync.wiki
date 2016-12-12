@@ -1,4 +1,4 @@
-There is now a new XML generator you can use to generate XML templates for the plugins you intend to use.  The generator will construct an XML file that has all of the available options set to their defaults (if available).  However, take care to ensure you keep only the options you intend to use and be sure they are set correctly.  Some options will appear in the template with a value, but that value may not be valid.  You can also optionally include comments describing each option and it's possible values and default value.
+There is now a new XML generator you can use to generate XML templates for the plugins you intend to use.  The generator will construct an XML file that has all of the available options set to their defaults (if available).  However, take care to ensure you keep only the options you intend to use and be sure they are set correctly.  Some options will appear in the template with a value, but that value may not be valid.  When generating, you can also optionally include comments describing each option and it's possible values and default value.
 
 The new generator is part of the ecs-sync-ctl tool and invoked like so:
 
