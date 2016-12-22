@@ -1,6 +1,18 @@
-There is now a new XML generator you can use to generate XML templates for the plugins you intend to use.  The generator will construct an XML file that has all of the available options set to their defaults (if available).  However, take care to ensure you keep only the options you intend to use and be sure they are set correctly.  Some options will appear in the template with a value, but that value may not be valid.  When generating, you can also optionally include comments describing each option and it's possible values and default value.
+We recommend running ecs-sync by submitting an XML configuration file as a job. To this end we’ve built and included a new XML generator tool. This tool will generate a template configuration file to include the necessary plugins for your migration. This is done according to the options passed to it. Once run the generator will construct an XML file that has all of the available options set to their defaults (if available). 
 
-The new generator is part of the ecs-sync-ctl tool and invoked like so:
+### Please note:
+
+* This tool does not create a complete configuration, only a template that must be expanded and/or modified before it is ready to be run. 
+
+* The XML generator tool does not currently include error checking. This means that incorrect values, if passed into the generator, will also be passed into the newly created XML configuration file. **Please review the generated XML file before submitting it as a job to ecs-sync in order to ensure a successful migration.**
+
+* Several sample configuration files are included in the repo under ecs-sync/sample. Please refer to these samples when building your configuration file. 
+
+* Some options will appear in the template with a value, but that value may not be valid.
+When generating, you can also optionally include comments describing each option and it's possible values and default value.
+
+
+### The new generator is part of the ecs-sync-ctl tool and invoked like so:
 
 ```
 usage: java -jar ecs-sync-ctl-{version}.jar --xml-gen <output-file>
