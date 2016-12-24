@@ -42,4 +42,56 @@ Notice that XML Generator requires three arguments to run successfully. They are
 For example
 `ecs-sync-ctl --xml-gen example.xml --xml-source s3 --sml-target ecs-s3`
 
-creates the following xml output:
+Sets the following options for the source:
+
+```
+        <awsS3Config>
+            <accessKey>accessKey</accessKey>
+            <bucketName>bucketName</bucketName>
+            <createBucket>false</createBucket>
+            <decodeKeys>false</decodeKeys>
+            <disableVHosts>false</disableVHosts>
+            <host>host</host>
+            <includeVersions>false</includeVersions>
+            <keyPrefix>keyPrefix</keyPrefix>
+            <legacySignatures>false</legacySignatures>
+            <mpuPartSizeMb>128</mpuPartSizeMb>
+            <mpuThreadCount>4</mpuThreadCount>
+            <mpuThresholdMb>512</mpuThresholdMb>
+            <port>-1</port>
+            <preserveDirectories>false</preserveDirectories>
+            <protocol>protocol</protocol>
+            <secretKey>secretKey</secretKey>
+            <socketTimeoutMs>50000</socketTimeoutMs>
+        </awsS3Config>
+    </source>
+```
+and for the target:
+```
+    <target>
+        <ecsS3Config>
+            <accessKey>accessKey</accessKey>
+            <apacheClientEnabled>false</apacheClientEnabled>
+            <bucketName>bucketName</bucketName>
+            <createBucket>false</createBucket>
+            <decodeKeys>false</decodeKeys>
+            <enableVHosts>false</enableVHosts>
+            <geoPinningEnabled>false</geoPinningEnabled>
+            <host>host</host>
+            <includeVersions>false</includeVersions>
+            <keyPrefix>keyPrefix</keyPrefix>
+            <mpuDisabled>false</mpuDisabled>
+            <mpuPartSizeMb>128</mpuPartSizeMb>
+            <mpuThreadCount>4</mpuThreadCount>
+            <mpuThresholdMb>512</mpuThresholdMb>
+            <port>0</port>
+            <preserveDirectories>false</preserveDirectories>
+            <protocol>protocol</protocol>
+            <secretKey>secretKey</secretKey>
+            <smartClientEnabled>true</smartClientEnabled>
+            <socketConnectTimeoutMs>15000</socketConnectTimeoutMs>
+            <socketReadTimeoutMs>60000</socketReadTimeoutMs>
+            <vdcs>vdcs</vdcs>
+        </ecsS3Config>
+     </target>
+```
