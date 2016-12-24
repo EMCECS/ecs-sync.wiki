@@ -32,3 +32,14 @@ usage: java -jar ecs-sync-ctl-{version}.jar --xml-gen <output-file>
                                     use as the target in the generated
                                     config file
 ```
+
+Notice that XML Generator requires three arguments to run successfully. They are:
+
+* Desired name of the xml file being created
+* Storage plugin for source
+* Storage plugin for target
+
+For example
+`ecs-sync-ctl --xml-gen example.xml --xml-source s3 --sml-target ecs-s3`
+
+creates the following xml output:
