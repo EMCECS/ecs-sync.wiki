@@ -36,8 +36,8 @@ usage: java -jar ecs-sync-ctl-{version}.jar --xml-gen <output-file>
 Notice that XML Generator requires three arguments to run successfully. They are:
 
 * Desired name of the xml file being created
-* Storage plugin for source
-* Storage plugin for target
+* Necessary storage plugin for source
+* Necessary storage plugin for target
 
 Available storage plugins and their appropriate uses can be found [here](https://github.com/EMCECS/ecs-sync/wiki/Storage-Plugins).
 
