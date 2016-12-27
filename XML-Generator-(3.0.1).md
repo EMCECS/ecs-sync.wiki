@@ -43,7 +43,7 @@ Available storage plugins and their appropriate uses can be found [here](https:/
 
 For example
 `ecs-sync-ctl --xml-gen example.xml --xml-source s3 --xml-target ecs-s3`
-outputs the file example.xml for a sync **from** s3 type storage **to** ecs s3 type storage.
+outputs the file `example.xml` for a sync **from** s3 type storage **to** ecs s3 type storage.
 
 Example.xml sets the following options for the transfer:
 
