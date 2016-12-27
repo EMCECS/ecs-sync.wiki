@@ -39,6 +39,8 @@ Notice that XML Generator requires three arguments to run successfully. They are
 * Storage plugin for source
 * Storage plugin for target
 
+Available plugins and their appropriate uses can be found [here](https://github.com/EMCECS/ecs-sync/wiki/Storage-Plugins)
+
 For example
 `ecs-sync-ctl --xml-gen example.xml --xml-source s3 --sml-target ecs-s3`
 
