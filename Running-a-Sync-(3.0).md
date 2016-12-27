@@ -10,17 +10,19 @@ This will start ecs-sync in the background in REST mode detached from the curren
 
 ```ps -ef | grep java | grep ecs-sync```
 
+# Preparation
+
+Ecs-sync is designed to be run from a submitted xml file that contains all necessary options, addresses, and credentials. This file can be created by hand (there are examples in `ecssync/ecs-sync-[version]/sample`) or easily via the newly included XML Generator. A guide to the XML Generator can be found [here](https://github.com/EMCECS/ecs-sync/wiki/XML-Generator-(3.0.1)). Once a proper xml configuration file has been created and modified with the correct information, you're ready to begin your sync.
+
 # Starting a Sync
 
 To start a sync, you should run the following:
 
 ```ecs-sync-ctl --submit <config-file>.xml```
 
-Where \<config-file\>.xml is your configuration XML file.  Note that the XML format has drastically changed in 3.0 given the new universal configuration model.  There are several sample XML files [here on github](https://github.com/EMCECS/ecs-sync/tree/master/sample) or on the OVA in ~ecssync/ecs-sync-3.0-beta.2/sample/. Use these as a guide.
+Where \<config-file\>.xml is the path to your configuration XML file.  Note that the XML format has drastically changed in 3.0 given the new universal configuration model.  There are several sample XML files [here on github](https://github.com/EMCECS/ecs-sync/tree/master/sample) or on the OVA in ~ecssync/ecs-sync-3.0-beta.2/sample/. Use these as a guide.
 
 The above command will return a job ID.  It's important to keep track of this ID so you don't confuse this job with another.
-
-Coming soon, we will have an XML configuration generator, where you pick your plugins and it will generate a template XML file with all available options set to defaults and comments to describe them.
 
 Note that all of the commands on this page assume you are using the OVA, which has a pre-configured path to make these commands easier to run.  However, if you are not using the OVA, be aware that you will not have the scripts in your path.  The scripts are located in the ova/bin/ directory of the distribution.
 
