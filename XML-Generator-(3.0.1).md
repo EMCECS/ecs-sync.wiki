@@ -95,3 +95,5 @@ and for the target:
         </ecsS3Config>
      </target>
 ```
+
+As noted previously, many fields, such as accessKey, bucketName, protocol, port, secretKey, etc. are set to placeholder values and must be changed accordingly depending on each specific case. ***Without changing these placeholder values the configuration file cannot be run successfully***. All values not filled with a placeholder are set to default values that may or may not apply to any particular case. ***Be sure to review these values before submitting as a job***.
