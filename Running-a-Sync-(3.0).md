@@ -10,7 +10,7 @@ This will start ecs-sync in the background in REST mode detached from the curren
 
 ```ps -ef | grep java | grep ecs-sync```
 
-# Preparation
+# Preparing the Configuration File
 
 Ecs-sync is designed to be run from a submitted xml file that contains all necessary options, addresses, and credentials. This file can be created by hand (there are examples in `ecssync/ecs-sync-[version]/sample`) or easily via the newly included XML Generator. A guide to the XML Generator can be found [here](https://github.com/EMCECS/ecs-sync/wiki/XML-Generator-(3.0.1)). Once a proper xml configuration file has been created and modified with the correct information, you're ready to begin your sync.
 
