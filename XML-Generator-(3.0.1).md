@@ -39,12 +39,43 @@ Notice that XML Generator requires three arguments to run successfully. They are
 * Storage plugin for source
 * Storage plugin for target
 
-Available plugins and their appropriate uses can be found [here](https://github.com/EMCECS/ecs-sync/wiki/Storage-Plugins)
+Available storage plugins and their appropriate uses can be found [here](https://github.com/EMCECS/ecs-sync/wiki/Storage-Plugins).
 
 For example
-`ecs-sync-ctl --xml-gen example.xml --xml-source s3 --sml-target ecs-s3`
+`ecs-sync-ctl --xml-gen example.xml --xml-source s3 --xml-target ecs-s3`
+outputs the file example.xml for a sync **from** s3 type storage **to** ecs s3 type storage.
 
-Sets the following options for the source:
+Example.xml sets the following options for the transfer:
+
+```
+<syncConfig xmlns="http://www.emc.com/ecs/sync/model">
+    <options>
+        <bufferSize>524288</bufferSize>
+        <dbConnectString>dbConnectString</dbConnectString>
+        <dbFile>dbFile</dbFile>
+        <dbTable>dbTable</dbTable>
+        <deleteSource>false</deleteSource>
+        <forceSync>false</forceSync>
+        <ignoreInvalidAcls>false</ignoreInvalidAcls>
+        <logLevel>quiet</logLevel>
+        <monitorPerformance>true</monitorPerformance>
+        <recursive>true</recursive>
+        <rememberFailed>false</rememberFailed>
+        <retryAttempts>2</retryAttempts>
+        <sourceListFile>sourceListFile</sourceListFile>
+        <syncAcl>false</syncAcl>
+        <syncData>true</syncData>
+        <syncMetadata>true</syncMetadata>
+        <syncRetentionExpiration>false</syncRetentionExpiration>
+        <threadCount>16</threadCount>
+        <timingWindow>1000</timingWindow>
+        <timingsEnabled>false</timingsEnabled>
+        <verify>false</verify>
+        <verifyOnly>false</verifyOnly>
+    </options>
+```
+
+for the source:
 
 ```
         <awsS3Config>
@@ -69,6 +100,7 @@ Sets the following options for the source:
     </source>
 ```
 and for the target:
+
 ```
     <target>
         <ecsS3Config>
