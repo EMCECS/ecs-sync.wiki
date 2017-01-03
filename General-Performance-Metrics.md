@@ -9,7 +9,7 @@ ECS-sync can be scaled up or down by changing the number of sync servers. More s
 Filesize | No. Sync Servers | Jobs per Sync Server | No. of Access Nodes | Thread Count | 24-hour Throughput/Server | Total/Day |
 -------- | ---------------- | -------------------- | ------------------- | ------------ | ------------------ | ---
 1 - 3MB  | 2                | 1                    | 2                   | 30           | 7.6TB              | 15.2TB
-30KB     | 4                | 1                    | 2                   | 30           | 2.3M clip          | 9.2M
+30KB     | 4                | 1                    | 2                   | 30           | 2.3M clip          | 9.2M Objects
 
 ## Real World Examples
 Data Application | Avg. File Size | No. Sync Servers | No. of Access Nodes | 24-hour Throughput/Server | Total Migrated
