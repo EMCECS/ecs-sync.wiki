@@ -1,4 +1,4 @@
-### ecs-sync
+### Ecs-sync
 * [Home](https://github.com/EMCECS/ecs-sync/wiki)
 * [General Performance ](https://github.com/EMCECS/ecs-sync/wiki/General-Performance-Metrics)
 * [Service Installation](https://github.com/EMCECS/ecs-sync/wiki/Service-Installation)
