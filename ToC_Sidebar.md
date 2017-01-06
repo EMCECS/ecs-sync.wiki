@@ -1,7 +1,13 @@
-## ECS-sync
+### ecs-sync
 * [Home](https://github.com/EMCECS/ecs-sync/wiki)
+* [General Performance ](https://github.com/EMCECS/ecs-sync/wiki/General-Performance-Metrics)
 * [Service Installation](https://github.com/EMCECS/ecs-sync/wiki/Service-Installation)
 
-## Getting Started
+### Getting Started
 * [Creating the Config File](https://github.com/EMCECS/ecs-sync/wiki/XML-Generator-(3.0.1))
 * [Storage Plugins](https://github.com/EMCECS/ecs-sync/wiki/Storage-Plugins)
+
+### Using ecs-sync
+* [CLI Syntax](https://github.com/EMCECS/ecs-sync/wiki/CLI-Syntax-(3.0))
+* [Running a Sync](https://github.com/EMCECS/ecs-sync/wiki/Running-a-Sync-(3.0))
+* [Troubleshooting](https://github.com/EMCECS/ecs-sync/wiki/Troubleshooting)
