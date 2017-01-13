@@ -1,6 +1,6 @@
 # Starting the ecs-sync service
 
-The [3.0 OVA](https://object.ecstestdrive.com/share/ECS-Sync%20OVA%20-%203.0.1.ova?AWSAccessKeyId=130820690509421904%40ecstestdrive.emc.com&Expires=1512252702&Signature=lZ2S8%2BByaiZj9ylmMIrbMgFUAAI%3D) comes with ecs-sync installed and running as a service. However, if you're **not** using the OVA, you need to start ecs-sync in REST mode so you can submit jobs via XML configuration file.  The best way is to [install it as a service](Service-Installation) (the same way the OVA is configured).  If that's not an option, you can also manually start the service to run in the background.  To do this, simply run the following:
+The [3.1 OVA](https://object.ecstestdrive.com/share/ECS-Sync%20OVA%20-%203.1.ova?AWSAccessKeyId=130820690509421904%40ecstestdrive.emc.com&Expires=1515859258&Signature=PuEkMZq55FFM1idxztbAhBI1z%2BQ%3D) comes with ecs-sync installed and running as a service. However, if you're **not** using the OVA, you need to start ecs-sync in REST mode so you can submit jobs via XML configuration file.  The best way is to [install it as a service](Service-Installation) (the same way the OVA is configured).  If that's not an option, you can also manually start the service to run in the background.  To do this, simply run the following:
 
 ```nohup java -jar ecs-sync-3.0.jar --rest-only > /var/log/ecs-sync.log &```
 
@@ -20,7 +20,7 @@ To start a sync, you should run the following:
 
 ```ecs-sync-ctl --submit <config-file>.xml```
 
-Where \<config-file\>.xml is the path to your configuration XML file.  Note that the XML format has drastically changed in 3.0 given the new universal configuration model.  There are several sample XML files [here on github](https://github.com/EMCECS/ecs-sync/tree/master/sample) or on the OVA in ~ecssync/ecs-sync-3.0-beta.2/sample/. Use these as a guide.
+Where \<config-file\>.xml is the path to your configuration XML file.  Note that the XML format has drastically changed in 3.0 given the new universal configuration model.  There are several sample XML files [here on github](https://github.com/EMCECS/ecs-sync/tree/master/sample) or on the OVA in ~ecssync/ecs-sync-3.1/sample/. Use these as a guide.
 
 The above command will return a job ID.  It's important to keep track of this ID so you don't confuse this job with another.
 
