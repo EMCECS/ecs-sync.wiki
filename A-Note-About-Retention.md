@@ -1,3 +1,3 @@
 # Atmos
 
-Bucket retention should not be enabled until a migration from Atmos is complete. 
+Bucket retention should not be enabled until after a migration from Atmos is complete. 
