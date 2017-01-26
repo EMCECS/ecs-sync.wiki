@@ -9,7 +9,7 @@
 
 ### Ecs-Sync UI
 * [Initializing the UI](https://github.com/EMCECS/ecs-sync/wiki/Initializing-the-UI)
-* [Running a Sync with the UI](https://github.com/EMCECS/ecs-sync/wiki/Sync-with-the-UI
+* [Running a Sync with the UI](https://github.com/EMCECS/ecs-sync/wiki/Sync-with-the-UI)
 
 ### Using ecs-sync
 * [CLI Syntax](https://github.com/EMCECS/ecs-sync/wiki/CLI-Syntax-(3.0))
