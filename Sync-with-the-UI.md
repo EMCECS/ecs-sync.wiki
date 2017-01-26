@@ -9,7 +9,7 @@ The new ecs-sync UI has been released, making running migrations simpler than ev
 The new UI is installed easily and instructions can be found [here](https://github.com/EMCECS/ecs-sync/wiki/Service-Installation) with the general ecs-sync instructions. 
 
 ## Logging In
-The default credentials for the sync UI are admin/ecs-sync. It is, of course, recommended that this password be changed immediately. The default password is changed by running `sudo htpasswd /etc/httpd/.htpasswd admin` on the ecs-sync host server.
+The default credentials for the sync UI are admin/ecs-sync. It is, of course, recommended that this password be changed immediately. The default password is changed by running `sudo htpasswd /etc/httpd/.htpasswd admin` on the ecs-sync VM.
 
 After a fresh installation the UI must be initialized before it can be used. Upon first login the user will see: 
 ![](https://github.com/captntuttle/pics/blob/master/Screen%20Shot%202017-01-17%20at%209.15.33%20AM.png)
