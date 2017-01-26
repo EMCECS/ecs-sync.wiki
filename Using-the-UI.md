@@ -8,10 +8,10 @@ The new ecs-sync UI has been released, making running migrations simpler than ev
 
 The new UI is installed easily and instructions can be found [here](https://github.com/EMCECS/ecs-sync/wiki/Service-Installation) with the general ecs-sync instructions. 
 
-After a fresh installation the UI must be initialized before it can be used. Instructions can be found [here](https://github.com/EMCECS/ecs-sync/wiki/Initializing-the-UI).
-
 ## Logging In
 The default credentials for the sync UI are admin/ecs-sync. It is, of course, recommended that this password be changed immediately.
+
+After a fresh installation the UI must be initialized before it can be used. Instructions can be found [here](https://github.com/EMCECS/ecs-sync/wiki/Initializing-the-UI).
 
 ## Starting a sync
 After the UI is initialized it is ready to be used. A single, one-time sync can be run by going to the 'Status' tab on the top left. 
