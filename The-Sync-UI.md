@@ -21,7 +21,10 @@ Note the option to store configuration files on a remote ECS server. This is a h
 ## Starting a sync
 After the UI is initialized it is ready to be used. A single, one-time sync can be run by going to the 'Status' tab on the top left. This will show the user any currently active jobs, a "New Sync" button, and basic user statistics. Clicking the "New Sync" shows source, target, and sync options fields. Source and target are used to select the appropriate plugins for the sync. Selecting the desired plugins yields:
 ![](https://github.com/captntuttle/pics/blob/master/Screen%20Shot%202017-01-26%20at%209.33.31%20AM.png)
-As you can see the UI prompts the user for the information required for each plugin to function. It may be necessary to change default settings such as port number, VDCs, etc. This is done by clicking on "show advanced options." Be sure to take a look at these options before starting your sync, as some may be necessary. 
+As you can see the UI prompts the user for the information required for each plugin to function. It may be necessary to change default settings such as port number, VDCs, etc. This is done by clicking on "show advanced options." Be sure to take a look at these options before starting your sync, as some may be necessary.
+
+### Filters
+Note that filers will be applied in the order specified, so make sure the order is appropriate.  For example, a source-extraction filter should come before a target-ingest filter.
 
 ### Sync Options
 While these fields are optional, they can prove to be very important. Object list, Verify, and Thread Count, are all important options that should be considered before running your sync
