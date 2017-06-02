@@ -24,7 +24,7 @@ After the UI is initialized it is ready to be used. A single, one-time sync can 
 As you can see the UI prompts the user for the information required for each plugin to function. It may be necessary to change default settings such as port number, VDCs, etc. This is done by clicking on "show advanced options." Be sure to take a look at these options before starting your sync, as some may be necessary.
 
 ### Filters
-Note that filers will be applied in the order specified, so make sure the order is appropriate.  For example, a source-extraction filter should come before a target-ingest filter.
+Note that filters will be applied in the order specified, so make sure the order is appropriate.  For example, a source-extraction filter should come before a target-ingest filter.
 
 ### Sync Options
 While these fields are optional, they can prove to be very important. Object list, Verify, and Thread Count, are all important options that should be considered before running your sync
