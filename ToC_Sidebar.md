@@ -2,6 +2,7 @@
 * [Home](https://github.com/EMCECS/ecs-sync/wiki)
 * [General Performance ](https://github.com/EMCECS/ecs-sync/wiki/General-Performance-Metrics)
 * [Service Installation](https://github.com/EMCECS/ecs-sync/wiki/Service-Installation)
+* [[Software Upgrade|Software-Upgrade]]
 
 ### Running ecs-sync
 * [Creating the Config File](https://github.com/EMCECS/ecs-sync/wiki/XML-Generator-(3.0.1))
