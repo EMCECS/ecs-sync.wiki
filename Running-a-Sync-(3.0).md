@@ -1,7 +1,7 @@
 (this page applies to ecs-sync 3.0+)
 # Starting the ecs-sync service
 
-The [ecs-sync OVA](https://object.ecstestdrive.com/share/ECS-Sync%20OVA%20-%203.1.4.ova?AWSAccessKeyId=130820690509421904%40ecstestdrive.emc.com&Expires=1527085429&Signature=Zp8Y3JwLRB9VsMPkpRLaUw0%2BABs%3D) comes with ecs-sync installed and running as a service. However, if you're **not** using the OVA, you need to start ecs-sync in REST mode so you can submit jobs via XML configuration file.  The best way is to [install it as a service](Service-Installation) (the same way the OVA is configured).  If that's not an option, you can also manually start the service to run in the background.  To do this, simply run the following:
+The [ecs-sync OVA](http://share.130820690509421904.public.ecstestdrive.com/ECS-Sync%20OVA%20-%203.2.ova) comes with ecs-sync installed and running as a service. However, if you're **not** using the OVA, you need to start ecs-sync in REST mode so you can submit jobs via XML configuration file.  The best way is to [install it as a service](Service-Installation) (the same way the OVA is configured).  If that's not an option, you can also manually start the service to run in the background.  To do this, simply run the following:
 
 ```nohup java -jar ecs-sync-3.0.jar --rest-only > /var/log/ecs-sync.log &```
 
