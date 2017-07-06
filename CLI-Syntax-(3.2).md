@@ -1,7 +1,7 @@
 The following is the complete syntax of the CLI arguments for 3.0.  Note that you can also generate this text simply by running:
 ```java -jar ecs-sync-3.0.jar --help```
 
-Full 3.0 CLI syntax:
+Full 3.2 CLI syntax:
 
 ```
 usage: java -jar ecs-sync.jar -source <source-uri> [-filters
