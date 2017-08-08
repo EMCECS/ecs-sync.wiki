@@ -13,6 +13,6 @@
 * [Using the UI](https://github.com/EMCECS/ecs-sync/wiki/The-Sync-UI)
 
 ### Using ecs-sync
-* [CLI Syntax](https://github.com/EMCECS/ecs-sync/wiki/CLI-Syntax-(3.0))
+* [CLI Syntax](https://github.com/EMCECS/ecs-sync/wiki/CLI-Syntax)
 * [Running a Sync](https://github.com/EMCECS/ecs-sync/wiki/Running-a-Sync-(3.0))
 * [Troubleshooting](https://github.com/EMCECS/ecs-sync/wiki/Troubleshooting)
