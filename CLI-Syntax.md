@@ -1,9 +1,10 @@
-The following is the complete syntax of the CLI arguments for 3.0.  Note that you can also generate this text simply by running:
-```java -jar ecs-sync-3.0.jar --help```
+The following is the complete syntax of the CLI arguments for 3.2.2.  Note that you can also generate this text simply by running:
+```java -jar ecs-sync-3.2.2.jar --help```
 
-Full 3.2 CLI syntax:
+Full 3.2.2 CLI syntax:
 
 ```
+EcsSync v3.2.2
 usage: java -jar ecs-sync.jar -source <source-uri> [-filters
             <filter1>[,<filter2>,...]] -target <target-uri> [options]
 Common options:
@@ -82,6 +83,13 @@ Common options:
     --log-level <log-level>                   Sets the verbosity of logging
                                               (silent|quiet|verbose|debug).
                                               Default is quiet
+    --no-estimation                           By default, the source plugin
+                                              will query the source storage to
+                                              crawl and estimate the total
+                                              amount of data to be transferred.
+                                              Use this option to disable
+                                              estimation (i.e. for performance
+                                              improvement)
     --no-monitor-performance                  Enables performance monitoring
                                               for reads and writes on any
                                               plugin that supports it. This
@@ -831,66 +839,6 @@ Metadata Filter (metadata)
                                            in the UI form
     --remove-all-user-metadata             Removes *all* user metadata from
                                            every object
-    --remove-metadata <name,name,...>      Removes metadata from every object.
-                                           You can specify multiple names by
-                                           repeating the CLI option or using
-                                           multiple lines in the UI form
-
-Override Mimetype (override-mimetype)
-    This plugin allows you to override the default mimetype of objects getting
-    transferred. It is useful for instances where the mimetype of an object
-    cannot be inferred from its extension or is nonstandard (not in Java's
-    mime.types file). You can also use the force option to override the
-    mimetype of all objects
-    --force-mimetype                 If specified, the mimetype will be
-                                     overwritten regardless of its prior value
-    --override-mimetype <mimetype>   Specifies the mimetype to use when an
-                                     object has no default mimetype
-
-Path Sharding Filter (path-sharding)
-    Shards the relative path of an object based on the MD5 of the existing path
-    (i.e. "a1/fe/my-identifier"). Useful when migrating a flat list of many
-    identifiers to a filesystem to prevent overloading directories
-    --shard-count <shard-count>   The number of shard directories (a value of 2
-                                  means two levels of subdirectories, each
-                                  containing a set of hex characters from the
-                                  MD5). I.e. a path "my-identifier" with
-                                  shardCount of 2 and shardSize of 2 would
-                                  change to "28/24/my-identifier"
-    --shard-size <shard-size>     The number of hexadecimal characters in each
-                                  shard directory (a value of 2 would mean each
-                                  subdirectory name has 2 hex characters). I.e.
-                                  a path "my-identifier" with shardCount of 2
-                                  and shardSize of 2 would change to
-                                  "28/24/my-identifier"
-
-Preserve ACLs (preserve-acl)
-    This plugin will preserve source ACL information as user metadata on each
-    object
-
-
-Preserve File Attributes (preserve-file-attributes)
-    This plugin will read and preserve POSIX file attributes as metadata on the
-    object
-
-
-Restore Preserved ACLs (restore-acl)
-    This plugin will read preserved ACLs from user metadata and restore them to
-    each object
-
-
-Restore File Attributes (restore-file-attributes)
-    This plugin will restore POSIX file attributes that were previously
-    preserved in metadata on the object
-
-
-Shell Command Filter (shell-command)
-    Executes a shell command after each successful transfer. The command will
-    be given two arguments: the source identifier and the target identifier
-    --shell-command <path-to-command>   The shell command to execute
-[ecssync@ecs-sync ~]$ java -jar ecs-sync-3.2/ecs-sync-3.2.jar --help > help
-[ecssync@ecs-sync ~]$ less help 
-
     --remove-metadata <name,name,...>      Removes metadata from every object.
                                            You can specify multiple names by
                                            repeating the CLI option or using
