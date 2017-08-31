@@ -11,3 +11,6 @@ These fields are not intended to be required. This is a documented bug in 3.1 th
 
 ### Unexplained CAS object failures
 If you cannot find an explanation for CAS object failures, try turning on [CAS SDK logging](Turning-on-CAS-SDK-logging), which may provide additional info.
+
+### CAS-related core dumps
+If you are running a CAS migration and see core dumps (where the ecs-sync service dies), you may be hitting a socket limit on Centera.  To avoid this, you should try lowering your total thread count.  If that still does not work, you can try upgrading to 3.2.3+ and [disabling estimation](Disabling-Estimation).
