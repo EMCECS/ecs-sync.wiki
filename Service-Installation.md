@@ -26,5 +26,8 @@ The installation scripts will install a number of dependencies, including Sqlite
 1. If you are writing to ECS via S3, install [bucket-perf](https://share.object.ecstestdrive.com/bucket-perf-3.1.jar?AWSAccessKeyId=130753149435015067@ecstestdrive.emc.com&Expires=1503707596&Signature=77oqhE2C4m7Q4mtV5WE8%2BujD4q0%3D) to test S3 write performance.
     - This is just a self-executing jar file, so place it in an accessible location on the VM.
 
+## Deploying the OVA
+Note that our pre-installed OVA is configured for DHCP by default.  If you require a static IP, you can configure this by logging into the VM console and running `nmtui`.  This is a standard text UI and the easiest way to configure networking.  Use <kbd>Tab</kbd> and <kbd>Shift</kbd><kbd>Tab</kbd> to move through the options, <kbd>Enter</kbd> to select an option and <kbd>Space</kbd> to toggle a checkbox.
+
 ## Updates and vulnerabilities
-Note that our pre-built OVA releases are based on CentOS minimal and, prior to release, are updated with the latest OS patches.  However, there will always be some updates made available between release and deployment time.  With this in mind, you are encouraged to always `sudo yum update` after deployment to avoid any vulnerability exposure in a production environment.
+Our OVA is based on CentOS minimal and, prior to each version release, is updated with the latest OS patches.  However, there will always be some updates made available between release and deployment time.  With this in mind, you are encouraged to always `sudo yum update` after deployment to avoid any vulnerability exposure in a production environment.
