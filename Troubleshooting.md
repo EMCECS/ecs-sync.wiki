@@ -14,3 +14,6 @@ If you cannot find an explanation for CAS object failures, try turning on [CAS S
 
 ### CAS-related core dumps
 If you are running a CAS migration and see core dumps (where the ecs-sync service dies), you may be hitting a socket limit on Centera.  To avoid this, you should try lowering your total thread count.  If that still does not work, you can try upgrading to 3.2.3+ and [disabling estimation](Disabling-Estimation).
+
+### "Skipped" objects appear on first run of a sync
+Skipped objects are a sign that and object has already been migrated (there is a row in the database that shows it has been successfully transferred or verified and the source object has not changed since that time).  If you see this during the first run of a sync, you probably have duplicate entries in your source list file.  Verify that your source list is "clean" by running `sort -u [file] > [file].clean`.
