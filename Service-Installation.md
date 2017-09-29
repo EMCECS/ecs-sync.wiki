@@ -1,6 +1,6 @@
 The ecs-sync distribution comes with scripts to aid in configuring a Linux VM to run ecs-sync (and optionally the UI) as a service.  In 3.0, this will be the standard configuration for all methods of running the tool (CLI, XML or Web UI).  In 2.1, it is not required, but it is how [the OVA](http://130753149435015067.public.ecstestdrive.com/share/ECS-Sync-3.2.3.ova) is configured by default.  Here is a rough diagram of the service architecture.
 
-![ecs-sync 2.1 UI architecture](https://share.object.ecstestdrive.com/ecs-sync-2.1-ui-arch.png?AWSAccessKeyId=130753149435015067@ecstestdrive.emc.com&Expires=1503704369&Signature=fqD0%2F37ZiJY6IMmQW5ibTExqj%2Bg%3D)
+![ecs-sync 2.1 UI architecture](http://130753149435015067.public.ecstestdrive.com/images/ecs-sync-2.1-ui-arch.png)
 
 As you can see, the 2.1 UI was designed to support a single use-case of syncing Filesystem directories to ECS buckets.  In 3.0, just about all storage plugins and filters will be supported as well.  The goal for 3.0 is to allow any type of configuration to be submitted via CLI, XML or Web UI using essentially the same structure.
 
