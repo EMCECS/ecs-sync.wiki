@@ -1,10 +1,10 @@
-The following is the complete syntax of the CLI arguments for 3.2.2.  Note that you can also generate this text simply by running:
-```java -jar ecs-sync-3.2.2.jar --help```
+The following is the complete syntax of the CLI arguments for 3.2.4.  Note that you can also generate this text simply by running:
+```java -jar ecs-sync-3.2.4.jar --help```
 
-Full 3.2.2 CLI syntax:
+Full 3.2.4 CLI syntax:
 
 ```
-EcsSync v3.2.2
+EcsSync v3.2.4
 usage: java -jar ecs-sync.jar -source <source-uri> [-filters
             <filter1>[,<filter2>,...]] -target <target-uri> [options]
 Common options:
@@ -325,11 +325,6 @@ Scheme, host and port are all optional. If omitted,
     --create-bucket                         By default, the target bucket must
                                             exist. This option will create it
                                             if it does not
-    --decode-keys                           Specifies if keys will be
-                                            URL-decoded after listing them.
-                                            This can fix problems if you see
-                                            file or directory names with
-                                            characters like %2f in them
     --disable-v-hosts                       Specifies whether virtual hosted
                                             buckets will be disabled (and
                                             path-style buckets will be used)
@@ -428,11 +423,6 @@ Scheme, host and port are all required. key-prefix (optional) is the prefix
     --create-bucket                            By default, the target bucket
                                                must exist. This option will
                                                create it if it does not
-    --decode-keys                              Specifies if keys will be
-                                               URL-decoded after listing them.
-                                               This can fix problems if you see
-                                               file or directory names with
-                                               characters like %2f in them
     --enable-v-hosts                           Specifies whether virtual hosted
                                                buckets will be used (default is
                                                path-style buckets)
@@ -478,6 +468,11 @@ Scheme, host and port are all required. key-prefix (optional) is the prefix
     --socket-read-timeout-ms <timeout-ms>      Sets the read timeout in
                                                milliseconds (default is
                                                60000ms)
+    --url-encode-keys                          Enables URL-encoding of object
+                                               keys in bucket listings. Use
+                                               this if a source bucket has
+                                               illegal XML characters in key
+                                               names
 
 Filesystem (file:)
     The filesystem plugin reads/writes data from/to a file or directory. It is
