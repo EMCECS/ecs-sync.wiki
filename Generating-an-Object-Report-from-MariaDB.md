@@ -1,6 +1,6 @@
 Note: you should always provide a DB table name for any production migration job.  This ensures that the tracking/audit table sticks around after the job is archived.  If you don't do this, you may lose your database table, which contains all of your audit information for that migration.
 
-When a migration finishes, you may wish to have an audit report of all objects that were transferred.  If you are using the UI, there is an option on the job details page that appears when a job finishes.  It is in the top-right corner and looks like a document with a down arrow:
+When a migration finishes, you may wish to have a report of all objects that were transferred.  If you are using the UI, there is an option on the job details page that appears when a job finishes.  It is in the top-right corner and looks like a document with a down arrow:
 
 ![Complete Object Report](http://130753149435015067.public.ecstestdrive.com/images/ecs-sync-object-report-icon-2.png)
 
