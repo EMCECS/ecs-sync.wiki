@@ -1,18 +1,15 @@
-### Ecs-sync
-* [Home](https://github.com/EMCECS/ecs-sync/wiki)
-* [General Performance ](https://github.com/EMCECS/ecs-sync/wiki/General-Performance-Metrics)
-* [Service Installation](https://github.com/EMCECS/ecs-sync/wiki/Service-Installation)
-* [[Software Upgrade|Software-Upgrade]]
+### Overview
+* [[Service Installation]]
+* [[Software Upgrade]]
+* [[General Performance|General-Performance-Metrics]]
 
-### Running ecs-sync
-* [Creating the Config File](https://github.com/EMCECS/ecs-sync/wiki/XML-Generator-(3.0.1))
-* [Storage Plugins](https://github.com/EMCECS/ecs-sync/wiki/Storage-Plugins)
+### Migrating Data
+* [[Storage Plugins]]
+* [[XML Config File|XML-Generator]]
+* [[Running a Sync]]
+* [[Troubleshooting]]
+* [[Full CLI Syntax|CLI-Syntax]]
 
-### Ecs-Sync UI
-* [Initializing the UI](https://github.com/EMCECS/ecs-sync/wiki/Initializing-the-UI)
-* [Using the UI](https://github.com/EMCECS/ecs-sync/wiki/The-Sync-UI)
-
-### Using ecs-sync
-* [CLI Syntax](https://github.com/EMCECS/ecs-sync/wiki/CLI-Syntax)
-* [Running a Sync](https://github.com/EMCECS/ecs-sync/wiki/Running-a-Sync-(3.0))
-* [Troubleshooting](https://github.com/EMCECS/ecs-sync/wiki/Troubleshooting)
+### The UI
+* [[Initializing the UI]]
+* [[Using the UI|The-Sync-UI]]
