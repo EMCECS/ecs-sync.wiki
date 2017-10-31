@@ -1,4 +1,4 @@
-We recommend running ecs-sync by submitting an XML configuration file as a job. To this end we’ve built and included a new XML generator tool. This tool will generate a template configuration file to include the necessary plugins for your migration. This is done according to the options passed to it. Running the generator constructs an XML file that has all of the available options set to their defaults (if available). 
+We recommend running ecs-sync by submitting an XML configuration file as a job. To this end, we’ve built and included a new XML generator tool. This tool will generate a template configuration file to include the necessary plugins for your migration. This is done according to the options passed to it. Running the generator constructs an XML file that has all of the available options set to their defaults (if available). 
 
 ### Please note:
 
@@ -16,8 +16,9 @@ When generating, you can also optionally include comments describing each option
 
 ```
 usage: java -jar ecs-sync-ctl-{version}.jar --xml-gen <output-file>
-       [--xml-comments] [--xml-source <source-prefix>] [--xml-filters
-       <filter-list>]  [--xml-target <target-prefix>]
+       --xml-source <source-prefix> --xml-target <target-prefix>
+       [--xml-filters <filter-list>] [--xml-comments] [--xml-simple]
+
     --xml-comments                  Adds descriptive comments to the
                                     generated config file
     --xml-filters <filter-list>     A comma-delimited list of names of
@@ -25,6 +26,8 @@ usage: java -jar ecs-sync-ctl-{version}.jar --xml-gen <output-file>
                                     generated config file (optional)
     --xml-gen <output-file>         Generates a verbose XML config file
                                     for the specified plugins
+    --xml-simple                    Does not include advanced options in
+                                    the generated config file
     --xml-source <source-prefix>    The prefix for the storage plugin to
                                     use as the source in the generated
                                     config file
@@ -45,7 +48,7 @@ For example
 `ecs-sync-ctl --xml-gen example.xml --xml-source s3 --xml-target ecs-s3`
 outputs the file `example.xml` for a sync **coming from** s3 type storage and **going to** ecs s3 type storage.
 
-Example.xml sets the following options for the transfer:
+example.xml sets the following options for the transfer:
 
 ```
 <syncConfig xmlns="http://www.emc.com/ecs/sync/model">
@@ -78,6 +81,7 @@ Example.xml sets the following options for the transfer:
 for the source:
 
 ```
+    <source>
         <awsS3Config>
             <accessKey>accessKey</accessKey>
             <bucketName>bucketName</bucketName>
