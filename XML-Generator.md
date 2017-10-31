@@ -1,3 +1,5 @@
+**_3.0.1+_**
+
 We recommend running ecs-sync by submitting an XML configuration file as a job. To this end, we’ve built and included a new XML generator tool. This tool will generate a template configuration file to include the necessary plugins for your migration. This is done according to the options passed to it. Running the generator constructs an XML file that has all of the available options set to their defaults (if available). 
 
 ### Please note:
