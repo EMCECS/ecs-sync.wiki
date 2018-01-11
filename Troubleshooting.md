@@ -1,4 +1,15 @@
-## Troubleshooting the UI
+## Troubleshooting
+
+[Grails Error on First Login](#grails-error-on-first-login)  
+[Attempting to Initialize Shows "Missing Configuration" Error](#attempting-to-initialize-shows-missing-configuration-error)  
+[SSLHandshakeException when using SSL to connect to storage](#sslhandshakeexception-when-using-ssl-to-connect-to-storage)  
+["Sync Options" fields required when creating a new sync](#sync-options-fields-required-when-creating-a-new-sync)  
+[Unexplained CAS object failures](#unexplained-cas-object-failures)  
+[CAS-related core dumps](#cas-related-core-dumps)  
+["Skipped" objects appear on first run of a sync](#skipped-objects-appear-on-first-run-of-a-sync)  
+[SQLException after upgrading to 3.2.5](#sqlexception-after-upgrading-to-325)  
+
+---
 
 ### Grails Error on First Login
 This is expected and can be ignored. The error will resolve once a new user email is successfully submitted to the UI.
@@ -26,3 +37,13 @@ If you are running a CAS migration and see core dumps (where the ecs-sync servic
 
 ### "Skipped" objects appear on first run of a sync
 Skipped objects are a sign that and object has already been migrated (there is a row in the database that shows it has been successfully transferred or verified and the source object has not changed since that time).  If you see this during the first run of a sync, you probably have duplicate entries in your source list file.  Verify that your source list is "clean" by running `sort -u [file] > [file].clean`.
+
+### SQLException after upgrading to 3.2.5
+If you see the following error after upgrading to 3.2.5 and using XML on the command line, you need to add an encrypted password to your XML file.
+```
+java.sql.SQLException: Access denied for user 'ecssync'@'localhost' (using password: NO)
+```
+This is due to a bug, which is fixed in 3.2.6.  To work around it, add the following line to the XML, right below the `<dbTable>` element:
+```
+<dbEncPassword>Z0TUQ+sciX2fp623Iu9LcQ==</dbEncPassword>
+```
