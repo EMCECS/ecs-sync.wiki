@@ -39,7 +39,7 @@ To use an encrypted database password in an XML config file for a sync job, add 
 
     <dbEncPassword>Z0TUQ+SciX2fp623Iu9LcQ==</dbEncPassword>
 
-Note that this will override any password setting in the service configuration files.  If you are using the OVA or a service installation, and it is properly configure as above, you do **not** need to provide a DB password in XML.
+Note that this will override any password setting in the service configuration files.  If you are running 3.2.5 specifically, there is a bug in that version that requires you to put the encrypted password in the XML.  However, in the future, if you are using the OVA or a service installation and it is properly configure as above, you do **not** need to provide a DB password in XML.
 
 ## Updating the Password
 
