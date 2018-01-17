@@ -2,6 +2,7 @@
 * [[Service Installation]]
 * [[Software Upgrade]]
 * [[General Performance|General-Performance-Metrics]]
+* [[Encrypted Database Passwords|Encrypted-Database-Passwords]]
 
 ### Migrating Data
 * [[Storage Plugins]]
