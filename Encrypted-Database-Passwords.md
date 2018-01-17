@@ -1,6 +1,6 @@
 **NOTE: this topic applies to v3.2.5+**
 
-When you set the mySQL database password for the `ecssync` user (or change it from the default in the OVA/[[service installation|Service-Installation]]), you can optionally reference that password in XML or in the service configuration files as encrypted.
+When you set the mySQL database password for the `ecssync` user (or change it from the default in the OVA/[[service installation|Service-Installation]]), you can optionally reference that password in XML or in the service configuration files as encrypted.  Note that as of v3.2.5, the OVA uses an encrypted password by default.
 
 ## Encrypting the Password
 
