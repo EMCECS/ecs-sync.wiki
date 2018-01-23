@@ -1,3 +1,4 @@
+_**3.1+**_
 # Getting Started
 
 Ecs-sync requires an XML configuration file in order to run a sync. Previously these had to be written by hand, or by using the XML generator. While these are still legitimate options for running ecs-sync, there is now an simpler, faster, and easier way.
