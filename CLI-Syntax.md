@@ -1,10 +1,10 @@
-The following is the complete syntax of the CLI arguments for 3.2.4.  Note that you can also generate this text simply by running:
-```java -jar ecs-sync-3.2.4.jar --help```
+The following is the complete syntax of the CLI arguments for 3.2.6.  Note that you can also generate this text simply by running:
+```java -jar ecs-sync-3.2.6.jar --help```
 
-Full 3.2.4 CLI syntax:
+Full 3.2.6 CLI syntax:
 
 ```
-EcsSync v3.2.4
+EcsSync v3.2.6
 usage: java -jar ecs-sync.jar -source <source-uri> [-filters
             <filter1>[,<filter2>,...]] -target <target-uri> [options]
 Common options:
@@ -29,6 +29,8 @@ Common options:
                                               default and is automatically
                                               populated by the server (you
                                               don't need a value here)
+    --db-enc-password <db-enc-password>       Specifies the encrypted password
+                                              for the MySQL database
     --db-file <db-file>                       Enables the Sqlite database
                                               engine and specifies the file to
                                               hold the status database. A
@@ -372,6 +374,15 @@ Note that <name> should be of the format <subtenant_id>:<uid> when connecting
                                                   during initial connection.
     --delete-reason <audit-string>                When deleting source clips,
                                                   this is the audit string.
+    --large-blob-count-enabled                    Enable this option for clips
+                                                  with more than 100 blobs.  It
+                                                  will reduce the memory
+                                                  footprint.
+    --no-drain-blobs-on-error                     May provide more stability
+                                                  when errors occur while
+                                                  writing a blob to the target.
+                                                  Disable this for clips with
+                                                  very large blobs.
     --privileged-delete                           When deleting source clips,
                                                   use privileged delete.
     --query-end-time <yyyy-MM-ddThh:mm:ssZ>       When used as a source with
@@ -538,7 +549,7 @@ NFS (nfs:)
     The nfs plugin reads/writes data from/to an nfs file or directory. It is
     triggered by the URI:
 nfs://server/<mount_root_path>, e.g.nfs://myserver/home/user/myfiles.
-If <code>path</code> refers to a file, only that file will be synced. If a
+If <code>subPath</code> refers to a file, only that file will be synced. If a
     directory is specified, the contents of the directory will be synced.
     Unless the --non-recursive flag is set, the subdirectories will also be
     recursively synced. To preserve object metadata on the target filesystem,
@@ -570,12 +581,12 @@ If <code>path</code> refers to a file, only that file will be synced. If a
                                               date/time.  Date/time should be
                                               provided in ISO-8601 UTC format
                                               (i.e. 2015-01-01T04:30:00Z)
-    --path <path>                             Path to the primary file or
-                                              directory from the mount root.
     --store-metadata                          When used as a target, stores
                                               source metadata in a json file,
                                               since NFS filesystems have no
                                               concept of user metadata
+    --sub-path <sub-path>                     Path to the primary file or
+                                              directory from the mount root.
 
 Simulated Storage for Testing (test:)
     This plugin will generate random data when used as a source, or act as
