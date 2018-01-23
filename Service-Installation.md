@@ -1,4 +1,4 @@
-The ecs-sync distribution comes with scripts to aid in configuring a Linux VM to run ecs-sync (and optionally the UI) as a service.  In 3.0, this will be the standard configuration for all methods of running the tool (CLI, XML or Web UI).  In 2.1, it is not required, but it is how [the OVA](http://130753149435015067.public.ecstestdrive.com/share/ECS-Sync-3.2.5.ova) is configured by default.  Here is a rough diagram of the service architecture.
+The ecs-sync distribution comes with scripts to aid in configuring a Linux VM to run ecs-sync (and optionally the UI) as a service.  In 3.0, this will be the standard configuration for all methods of running the tool (CLI, XML or Web UI).  In 2.1, it is not required, but it is how [the OVA](http://130753149435015067.public.ecstestdrive.com/share/ECS-Sync-3.2.6.ova) is configured by default.  Here is a rough diagram of the service architecture.
 
 ![ecs-sync 2.1 UI architecture](http://130753149435015067.public.ecstestdrive.com/images/ecs-sync-2.1-ui-arch.png)
 
