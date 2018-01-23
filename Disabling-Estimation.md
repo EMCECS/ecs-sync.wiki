@@ -1,4 +1,4 @@
-NOTE: This feature is only available as of ecs-sync 3.2.3.
+_**3.2.3+**_
 
 By default, ecs-sync will start an entire thread pool (using the job's specified thread count) just to perform estimation tasks (to establish progress and ETA metrics).  This may involve opening connections, collecting size information from the source storage, and/or crawling the source directory hierarchy.
 
