@@ -29,7 +29,7 @@ The installation scripts will install a number of dependencies, including Sqlite
 ## Deploying the OVA
 Note that our pre-installed OVA is configured for DHCP by default.  If you require a static IP, you can configure this by logging into the VM console and running `nmtui`.  This is a standard text UI and the easiest way to configure networking.  Use <kbd>Tab</kbd> and <kbd>Shift</kbd><kbd>Tab</kbd> to move through the options, <kbd>Enter</kbd> to select an option and <kbd>Space</kbd> to toggle a checkbox.
 
-* NOTE: The default OS credentials for the OVA are `ecs-sync`/`ecs-sync-ova`.  You should **change the password** immediately after deployment, since this document is public.
+* NOTE: You should **change the password** of the OVA immediately after deployment.
 
 ## Updates and vulnerabilities
 Our OVA is based on CentOS minimal and, prior to each version release, is updated with the latest OS patches.  However, there will always be some updates made available between release and deployment time.  With this in mind, you are encouraged to always `sudo yum update` after deployment to avoid any vulnerability exposure in a production environment.
