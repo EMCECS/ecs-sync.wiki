@@ -8,6 +8,7 @@
 * [CAS-related core dumps](#cas-related-core-dumps)  
 * ["Skipped" objects appear on first run of a sync](#skipped-objects-appear-on-first-run-of-a-sync)  
 * [SQLException after upgrading to 3.2.5](#sqlexception-after-upgrading-to-325)  
+* [OutOfMemoryError in 3.2.6+ with large blob count](#outofmemoryerror-in-326-with-large-blob-count)
 
 ---
 
@@ -46,4 +47,14 @@ java.sql.SQLException: Access denied for user 'ecssync'@'localhost' (using passw
 This is due to a bug, which is fixed in 3.2.6.  To work around it, add the following line to the XML, right below the `<dbTable>` element:
 ```
 <dbEncPassword>Z0TUQ+sciX2fp623Iu9LcQ==</dbEncPassword>
+```
+
+### OutOfMemoryError in 3.2.6+ with large blob count
+If you see the following error on 3.2.6+ and your source clips have many blobs (more than 50 per clip):
+```
+java.lang.OutOfMemoryError: GC overhead limit exceeded
+```
+You may need to enable a new "large blob count" feature.  This feature was the default behavior prior to 3.2.6, but has been turned off by default to try and improve stability.  To enable this feature, check the box labeled `Large Blob Count Enabled` in the UI under the **source** advanced options.  If you are using XML, add the following line, right below the **source** `<connectString>` element:
+```
+<largeBlobCountEnabled>true</largeBlobCountEnabled>
 ```
