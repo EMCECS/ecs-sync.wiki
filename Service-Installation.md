@@ -14,6 +14,7 @@ The installation scripts will install a number of dependencies, including Sqlite
     - Unzip the distribution zip (after which you can delete the zip file), then move the UI jar into the folder that was created (next to the ecs-sync jar).
 1. Update installed packages to latest version: `sudo yum update`
 1. Run the OS configuration script.
+    - NOTE: RHEL & CentOS 6.x require manual execution of some tasks in this script.  If you are installing on an older OS that does not support systemd, use the corresponding sysV commands instead.
     - As root, change CWD to the distribution folder and run `ova/configure-centos.sh`.
     - At some point, you will be guided through the `mysql_secure_installation` script.  There is no root password by default; you should set one.
     - Remember your mySQL root password so that you can enter it when prompted later.
