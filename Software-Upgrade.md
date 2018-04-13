@@ -5,6 +5,6 @@ For any version after 3.0, upgrading the ecs-sync software is fairly straight fo
     - Unzip the distribution zip (after which you can delete the zip file), then move the UI jar into the folder that was created (next to the ecs-sync jar).
 1. Run the ecs-sync install script.
     - This will upgrade the ecs-sync and ecs-sync-ui services.
-    - As root, from within the distribution folder, run ova/install.sh.
+    - From within the distribution folder, run `sudo ova/install.sh`.
 
 Note that this will *kill* any running jobs and wipe the job list, so make sure you stop and archive any previous jobs first.  This procedure can also be used to downgrade or install any 3.x version.
