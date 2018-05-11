@@ -17,10 +17,10 @@
 ---
 ## UI
 ### Grails Error on First Login
-This is expected and can be ignored. The error will resolve once a new user email is successfully submitted to the UI.
+This is expected and can be ignored. The error will resolve once a new user email is successfully submitted to the UI.  See [Initializing the UI](Initializing-the-UI) for more information.
 
 ### Attempting to Initialize Shows "Missing Configuration" Error
-Sometimes attempting to initialized will show the "Missing Configuration" error. This is likely because the user has entered their email address and pressed [ enter ]. This action will throw the above error every time. The user must ***click*** the "Save & Write Configuration to Storage" button for the email to be correctly saved. Until the email is successfully saved the UI will remain un-initialized and the user will not be able to proceed.
+Sometimes attempting to initialized will show the "Missing Configuration" error. This is likely because the user has entered their email address and pressed <kbd>Enter</kbd>. This action will throw the above error every time. The user must ***click*** the "Save & Write Configuration to Storage" button for the email to be correctly saved. Until the email is successfully saved the UI will remain un-initialized and the user will not be able to proceed.  See [Initializing the UI](Initializing-the-UI) for more information.
 
 ## CAS
 ### Unexplained CAS object failures
