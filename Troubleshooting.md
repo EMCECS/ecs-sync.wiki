@@ -39,6 +39,7 @@ This means that ecs-sync cannot find the CAS SDK binaries.  Make sure the follow
 export LD_LIBRARY_PATH=/usr/local/Centera_SDK/lib/64
 export FP_LOG_STATE_PATH=/var/log/ecs-sync/cas-sdk.config
 ```
+_Note: the configure-centos.sh script (used for [[Service Installation]]) creates these lines automatically._  
 You may need to restart the ecs-sync service for these variables to take effect.
 
 ### Unexplained CAS object failures
