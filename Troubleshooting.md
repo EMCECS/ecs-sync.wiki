@@ -4,6 +4,7 @@
     * [Grails Error on First Login](#grails-error-on-first-login)  
     * [Attempting to Initialize Shows "Missing Configuration" Error](#attempting-to-initialize-shows-missing-configuration-error)  
 * CAS  
+    * [UnsatisfiedLinkError](#unsatisfiedlinkerror)  
     * [Unexplained CAS object failures](#unexplained-cas-object-failures)  
     * [CAS-related core dumps](#cas-related-core-dumps)  
     * [OutOfMemoryError in 3.2.6+ with large blob count](#outofmemoryerror-in-326-with-large-blob-count)  
@@ -23,6 +24,23 @@ This is expected and can be ignored. The error will resolve once a new user emai
 Sometimes attempting to initialized will show the "Missing Configuration" error. This is likely because the user has entered their email address and pressed <kbd>Enter</kbd>. This action will throw the above error every time. The user must ***click*** the "Save & Write Configuration to Storage" button for the email to be correctly saved. Until the email is successfully saved the UI will remain un-initialized and the user will not be able to proceed.  See [Initializing the UI](Initializing-the-UI) for more information.
 
 ## CAS
+### UnsatisfiedLinkError
+If you see the following as a general error of a sync job or in the `ecs-sync.log` file:
+```
+General Error: [java.lang.UnsatisfiedLinkError: com.filepool.natives.FPLibraryNative.setLastError(I)V] java.lang.UnsatisfiedLinkError: com.filepool.natives.FPLibraryNative.setLastError(I)V
+    at com.filepool.natives.FPLibraryNative.setLastError(Native Method)
+    at com.filepool.fplibrary.FPLibraryException.retrieveErrorString(Unknown Source)
+```
+This means that ecs-sync cannot find the CAS SDK binaries.  Make sure the following are true:
+
+* You have installed the CAS SDK in its default location (`/usr/local/Centera_SDK`)
+* The following lines are present in `/root/.bash_profile`:
+```
+export LD_LIBRARY_PATH=/usr/local/Centera_SDK/lib/64
+export FP_LOG_STATE_PATH=/var/log/ecs-sync/cas-sdk.config
+```
+You may need to restart the ecs-sync service for these variables to take effect.
+
 ### Unexplained CAS object failures
 If you cannot find an explanation for CAS object failures, try turning on [CAS SDK logging](Turning-on-CAS-SDK-logging), which may provide additional info.
 
