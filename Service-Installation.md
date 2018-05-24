@@ -31,7 +31,7 @@ The installation scripts will install a number of dependencies, including Sqlite
     - This is just a self-executing jar file, so place it in an accessible location on the VM.
 
 ## Deploying the OVA
-Note that our pre-installed OVA is configured for DHCP by default.  If you require a static IP, you can configure this by logging into the VM console and running `nmtui`.  This is a standard text UI and the easiest way to configure networking.  Use <kbd>Tab</kbd> and <kbd>Shift</kbd><kbd>Tab</kbd> to move through the options, <kbd>Enter</kbd> to select an option and <kbd>Space</kbd> to toggle a checkbox.
+Note that our pre-installed OVA is configured for DHCP by default.  If you require a static IP, you can configure this by logging into the VM console and running `sudo nmtui`.  This is a standard text UI and the easiest way to configure networking.  Use <kbd>Tab</kbd> and <kbd>Shift</kbd><kbd>Tab</kbd> to move through the options, <kbd>Enter</kbd> to select an option and <kbd>Space</kbd> to toggle a checkbox.
 
 * NOTE: You should **change the OS passwords** on the OVA immediately after deployment.
 
