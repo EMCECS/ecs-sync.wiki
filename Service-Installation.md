@@ -20,7 +20,7 @@ The installation scripts will install a number of dependencies, including Sqlite
     - Change directories to the distribution folder.
     - As root (or with `sudo`), run `ova/configure-centos.sh`.
     - At some point, you will be guided through the `mysql_secure_installation` script.  There is no mySQL root password by default; you should set one.
-    - Remember your mySQL root password so that you can enter it when prompted later.
+    - You will be prompted again for the mySQL root password to create the ecs-sync DB user.
 1. Run the ecs-sync install script.
     - This will install the ecs-sync and ecs-sync-ui services.  If you are running 2.1 in CLI-only, you can skip this step.
     - From within the distribution folder, run as root (or with `sudo`) `ova/install.sh`.
