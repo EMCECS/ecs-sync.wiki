@@ -25,11 +25,18 @@ Save and close the file.  After that you will have to restart the MariaDB servic
 
 # Installation
 
-1. Download ecs-sync packages
-1. TBD
+1. Download and unpack the ecs-sync packages
+1. Create the ecs-sync DB user
+1. Configure the ecs-sync jar file as a service using YAJSW
+1. Optionally configure the ecs-sync-ui jar file as a service
+1. If you are performing any CAS migrations, install the CAS SDK
 
-## 1. Download ecs-sync packages
+## 1. Download and unpack the ecs-sync packages
 
-First, download the software packages from the [release page](https://github.com/EMCECS/ecs-sync/releases).
+* Download the software packages from the [release page](https://github.com/EMCECS/ecs-sync/releases)
+* Unzip the ecs-sync-x.x.x.zip file into its own directory
+    * For these instructions, let's assume that location is `C:\ecs-sync`
+* At this point you my optionally delete the .zip file
+* If you intend on using the UI, move the ecs-sync-ui-x.x.x.jar file into the unzipped location (`C:\ecs-sync` here)
 
-TBD...
+## 2. Create the ecs-sync DB user
