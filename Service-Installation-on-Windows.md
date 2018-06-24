@@ -47,11 +47,10 @@ Save and close the file.  After that you will have to restart the MariaDB servic
 ![Launch MySQL Client](https://130753149435015067.public.ecstestdrive.com/images/sync-windows-install-1.png)
 
 * Run the following to create the ecs-sync DB user:
+    * Keep in mind `C:\ecs-sync` is just the example location we are using here
 ```
 source C:\ecs-sync\mysql\create_mysql_user_db.sql
 ```
 
-![Launch MySQL Client](https://130753149435015067.public.ecstestdrive.com/images/sync-windows-install-2.png)
-
-    * Keep in mind `C:\ecs-sync` is just the example location we are using here
+![Run Create User Script](https://130753149435015067.public.ecstestdrive.com/images/sync-windows-install-2.png)
 
