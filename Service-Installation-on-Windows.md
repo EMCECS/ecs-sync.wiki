@@ -42,10 +42,10 @@ Save and close the file.  After that you will have to restart the MariaDB servic
 ## 2. Create the ecs-sync DB user
 
 * Launch the MySQL Client
+    * Use the root password you created during MySQL/MariaDB installation
 
 ![Launch MySQL Client](https://130753149435015067.public.ecstestdrive.com/images/sync-windows-install-1.png)
 
-    * Use the root password you created during MySQL/MariaDB installation
 * Run the following to create the ecs-sync DB user:
 ```
 source C:\ecs-sync\mysql\create_mysql_user_db.sql
