@@ -26,7 +26,7 @@ Save and close the file.  After that you will have to restart the MariaDB servic
 # Installation
 
 1. Download and unpack the ecs-sync packages
-1. Create the ecs-sync DB user
+1. Create the ecs-sync database and DB user
 1. Configure the ecs-sync jar file as a service using YAJSW
 1. Optionally configure the ecs-sync-ui jar file as a service
 1. If you are performing any CAS migrations, install the CAS SDK
@@ -39,18 +39,17 @@ Save and close the file.  After that you will have to restart the MariaDB servic
 * At this point you my optionally delete the .zip file
 * If you intend on using the UI, move the ecs-sync-ui-x.x.x.jar file into the unzipped location (`C:\ecs-sync` here)
 
-## 2. Create the ecs-sync DB user
+## 2. Create the ecs-sync database and DB user
 
 * Launch the MySQL Client
     * Use the root password you created during MySQL/MariaDB installation
 
 ![Launch MySQL Client](https://130753149435015067.public.ecstestdrive.com/images/sync-windows-install-1.png)
 
-* Run the following to create the ecs-sync DB user:
+* Run the following script:
     * Keep in mind `C:\ecs-sync` is just the example location we are using here
 ```
 source C:\ecs-sync\mysql\create_mysql_user_db.sql
 ```
 
 ![Run Create User Script](https://130753149435015067.public.ecstestdrive.com/images/sync-windows-install-2.png)
-
