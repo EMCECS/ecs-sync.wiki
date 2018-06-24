@@ -40,3 +40,18 @@ Save and close the file.  After that you will have to restart the MariaDB servic
 * If you intend on using the UI, move the ecs-sync-ui-x.x.x.jar file into the unzipped location (`C:\ecs-sync` here)
 
 ## 2. Create the ecs-sync DB user
+
+* Launch the MySQL Client
+
+![Launch MySQL Client](https://130753149435015067.public.ecstestdrive.com/images/sync-windows-install-1.png)
+
+    * Use the root password you created during MySQL/MariaDB installation
+* Run the following to create the ecs-sync DB user:
+```
+source C:\ecs-sync\mysql\create_mysql_user_db.sql
+```
+
+![Launch MySQL Client](https://130753149435015067.public.ecstestdrive.com/images/sync-windows-install-2.png)
+
+    * Keep in mind `C:\ecs-sync` is just the example location we are using here
+
