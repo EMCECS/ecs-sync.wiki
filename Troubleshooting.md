@@ -14,6 +14,7 @@
     * ["Sync Options" fields required when creating a new sync](#sync-options-fields-required-when-creating-a-new-sync)  
     * ["Skipped" objects appear on first run of a sync](#skipped-objects-appear-on-first-run-of-a-sync)  
     * [SQLException after upgrading to 3.2.5](#sqlexception-after-upgrading-to-325)  
+    * [MySQLSyntaxErrorException after upgrading to 3.2.9](#mysqlsyntaxerrorexception-after-upgrading-to-329)
 
 ---
 ## UI
@@ -86,3 +87,14 @@ This is due to a bug, which is fixed in 3.2.6.  To work around it, add the follo
 ```
 <dbEncPassword>Z0TUQ+sciX2fp623Iu9LcQ==</dbEncPassword>
 ```
+
+### MySQLSyntaxErrorException after upgrading to 3.2.9
+If you see the following error after upgrading to 3.2.9, you are using a database table that was created by a prior version.
+```
+com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: Unknown column 'source_md5' in 'field list'
+```
+This version added a column to the database table to track the source MD5 checksum (this is mentioned in the release notes).  After upgrading to this version, you need to either create a new DB table, or add the appropriate column by executing the following in a `mysql` shell:
+```
+alter table <table_name> add column source_md5 VARCHAR(32);
+```
+(where <table_name> is the name of your existing table).
