@@ -13,39 +13,21 @@ However, this option goes away once the job is archived.  If you find yourself i
     * `$ mysql -p ecs_sync`
 3. run the following query (this assumes your table name is `production_migration`):
 ```
-SELECT CONCAT(
-    'Source ID,',
-    'Target ID,',
-    'Directory,',
-    'Size,',
-    'Source mtime,',
-    'Status,',
-    'Transfer Start,',
-    'Transfer Complete,',
-    'Verify Start,',
-    'Verify Complete,',
-    'Retry Count,',
-    'Error Message,',
-    'Source Deleted,'
-)
+SELECT
+    'Source ID', 'Target ID', 'Directory', 'Size', 'Last Modified',
+    'Status', 'Transfer Start', 'Transfer Complete', 'Verify Start', 'Verify Complete',
+    'Retry Count', 'Error Message', 'Source Deleted'
 UNION ALL
-SELECT CONCAT(
-    '"', source_id, '",',
-    '"', COALESCE(target_id, ''), '",',
-    '"', IF(is_directory = 0, 'false', 'true'), '",',
-    '"', COALESCE(size, ''), '",',
-    '"', COALESCE(mtime, ''), '",',
-    '"', COALESCE(status, ''), '",',
-    '"', COALESCE(transfer_start, ''), '",',
-    '"', COALESCE(transfer_complete, ''), '",',
-    '"', COALESCE(verify_start, ''), '",',
-    '"', COALESCE(verify_complete, ''), '",',
-    '"', COALESCE(retry_count, ''), '",',
-    '"', COALESCE(error_message, ''), '",',
-    '"', COALESCE(is_source_deleted, ''), '"'
-)
+SELECT
+    source_id, target_id, is_directory, size, mtime,
+    status, transfer_start, transfer_complete, verify_start, verify_complete,
+    retry_count, REPLACE( IFNULL(error_message, ''), '"' , '""' ) AS error_message, is_source_deleted
 FROM production_migration
-INTO OUTFILE 'production-migration-report.csv';
+INTO OUTFILE 'production-migration-report.csv'
+FIELDS TERMINATED BY ','
+OPTIONALLY ENCLOSED BY '"'
+ESCAPED BY ''
+LINES TERMINATED BY '\r\n';
 ```
 4. copy the file out
     * in this example, the resulting CSV file is `/var/lib/mysql/ecs_sync/production-migration-report.csv`
