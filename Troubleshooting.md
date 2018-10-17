@@ -15,6 +15,7 @@
     * ["Skipped" objects appear on first run of a sync](#skipped-objects-appear-on-first-run-of-a-sync)  
     * [SQLException after upgrading to 3.2.5](#sqlexception-after-upgrading-to-325)  
     * [MySQLSyntaxErrorException after upgrading to 3.2.9](#mysqlsyntaxerrorexception-after-upgrading-to-329)
+    * [SAXParseException during S3 bucket migration](#saxparseexception-during-s3-bucket-migration)
 
 ---
 ## UI
@@ -98,3 +99,17 @@ This version added a column to the database table to track the source MD5 checks
 alter table <table_name> add column source_md5 VARCHAR(32);
 ```
 (where <table_name> is the name of your existing table).
+
+
+### SAXParseException during S3 bucket migration
+If you see the following error while syncing an S3 bucket, there are object keys in the bucket with invalid characters:
+```
+org.xml.sax.SAXParseException; lineNumber: 1; columnNumber: 135069; An invalid XML character (Unicode: 0x3) was found in the element content of the document.
+```
+This means that, while listing the source bucket, an invalid character was encountered and processing could not continue.  To resolve this, you must URL-encode the keys when listing the bucket.  This feature is turned on by the following advanced option in the ECS S3 plugin (in the source config):  
+*UI:*  
+![UI URL-encode feature](http://130753149435015067.public.ecstestdrive.com/images/sync-ui-s3-url-encode.png)  
+*XML (place within the source `<ecsS3Config>` block):*  
+```
+    <urlEncodeKeys>true</urlEncodeKeys>
+```
