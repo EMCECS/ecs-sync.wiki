@@ -108,7 +108,7 @@ org.xml.sax.SAXParseException; lineNumber: 1; columnNumber: 135069; An invalid X
 ```
 This means that, while listing the source bucket, an invalid character was encountered and processing could not continue.  To resolve this, you must URL-encode the keys when listing the bucket.  This feature is turned on by the following advanced option in the ECS S3 plugin (in the source config):  
 *UI:*  
-![UI URL-encode feature](http://130753149435015067.public.ecstestdrive.com/images/sync-ui-s3-url-encode.png)  
+![UI URL-encode feature](http://130753149435015067.public.ecstestdrive.com/images/sync-ui-s3-url-jpg)  
 *XML (place within the source `<ecsS3Config>` block):*  
 ```
     <urlEncodeKeys>true</urlEncodeKeys>
