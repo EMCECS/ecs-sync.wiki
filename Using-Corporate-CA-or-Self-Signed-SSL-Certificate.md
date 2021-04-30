@@ -16,7 +16,7 @@ To do this, you must first obtain the self-signed certificate or intermediate/ro
 1. Edit the `storage.cer` file so that only the last certificate remains (the last `BEGIN`/`END` block)
     * In the case of a self-signed certificate, you can skip this step as there is only one certificate in the chain
 1. Run the following command to find the correct location of the Java CA keystore (only works on Linux):  
-`echo "$(readlink -f /usr/bin/java | sed "s:bin/java::")jre/lib/security/cacerts"`
+`echo "$(readlink -f /usr/bin/java | sed "s:bin/java::;s:jre/::")jre/lib/security/cacerts"`
 1. Run the following command to add the certificate to the Java CA keystore:  
 `sudo keytool -keystore <cacerts-location> -storepass changeit -importcert -alias <certificate-name> -file storage.cer`
     * Be sure to replace `<cacerts-location>` with the correct location of the Java CA keystore, and `<certificate-name>` with a meaningful name for the certificate; i.e. `acme-corp-ca` or `ecs-self-signed-cert`
