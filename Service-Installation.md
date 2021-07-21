@@ -10,7 +10,7 @@ The installation scripts will install a number of dependencies, including Sqlite
 
 1. Create a 64-bit Linux VM (CentOS or RHEL 6.4+ is supported).
     - Ideally, the VM should have at least 8 vCores and 16GB memory, but the biggest requirement is to maximize the network pipe to both the source and the target.
-    - Our internal OVA uses CentOS 7 minimal.
+    - Our internal deployments use CentOS 7 minimal.
 1. Upload the ecs-sync distribution zip and UI jar file to the VM.
     - Get these files from the latest release page [here](https://github.com/EMCECS/ecs-sync/releases).
     - Unzip the distribution zip (after which you can delete the zip file), then move the UI jar into the folder that was created (next to the ecs-sync jar).
