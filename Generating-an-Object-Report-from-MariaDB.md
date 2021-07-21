@@ -14,7 +14,7 @@ This will generate a CSV file with the entire contents of the tracking database 
 
 However, this option goes away once the job is deleted or archived.  If you find yourself in this situation (and you specified a DB table name as mentioned above), you still have all your tracking/audit data in the table and you can generate a similar CSV file by using the following procedure:
 
-1. Login to the ecs-sync VM or OVA
+1. Login to the ecs-sync VM
 1. Start a mysql session
     * `$ mysql -u ecssync -p ecs_sync`
 1. Run the following query (this assumes your table name is `production_migration`)  
