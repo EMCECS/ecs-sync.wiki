@@ -2,7 +2,7 @@ _**3.0+**_
 
 # Starting the ecs-sync service
 
-The [ecs-sync OVA](http://130753149435015067.public.ecstestdrive.com/share/ECS-Sync-3.2.7.ova) comes with ecs-sync installed and running as a service. However, if you're **not** using the OVA, you need to start ecs-sync in REST mode so you can submit jobs via XML configuration file.  The best way is to [install it as a service](Service-Installation) (the same way the OVA is configured).  If that's not an option, you can also manually start the service to run in the background.  To do this, simply run the following:
+You need to start ecs-sync in REST mode to submit jobs via XML configuration file.  The best way is to [install it as a service](Service-Installation).  If that's not an option, you can also manually start the service to run in the background.  To do this, simply run the following:
 
 ```nohup java -jar ecs-sync-3.0.jar --rest-only > /var/log/ecs-sync.log &```
 
@@ -24,11 +24,11 @@ To start a sync, you should run the following:
 
 ```ecs-sync-ctl --submit <config-file>.xml```
 
-Where \<config-file\>.xml is the path to your configuration XML file.  Note that the XML format has drastically changed in 3.0 given the new universal configuration model.  There are several sample XML files [here on github](https://github.com/EMCECS/ecs-sync/tree/master/sample) or on the OVA in ~ecssync/ecs-sync-3.1/sample/. Use these as a guide.
+Where \<config-file\>.xml is the path to your configuration XML file.  Note that the XML format has drastically changed in 3.0 given the new universal configuration model.  There are several sample XML files [here on github](https://github.com/EMCECS/ecs-sync/tree/master/sample) or in the distribution zip in ecs-sync-3.4.2/sample/. Use these as a guide.
 
 The above command will return a job ID.  It's important to keep track of this ID so you don't confuse this job with another.
 
-Note that all of the commands on this page assume you are using the OVA, which has a pre-configured path to make these commands easier to run.  However, if you are not using the OVA, be aware that you will not have the scripts in your path.  The scripts are located in the ova/bin/ directory of the distribution.
+Note that all of the commands on this page assume you are using the [[service installation|Service-Installation]], which configures the path to make these commands easier to run.  However, if you are not running as a service, be aware that you will not have the scripts in your path.  The scripts are located in the ova/bin/ directory of the distribution.
 
 ### Alternate (legacy) CLI execution
 
