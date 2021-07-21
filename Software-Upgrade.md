@@ -1,6 +1,6 @@
 _**3.1+**_
 
-Upgrading the ecs-sync software is fairly straight forward.  Assuming it is installed via the standard [[Service Installation|Service-Installation]] (or you are using the OVA), simply follow the two steps below.
+Upgrading the ecs-sync software is fairly straight forward.  Assuming it is installed via the standard [[Service Installation|Service-Installation]], simply follow the two steps below.
 
 1. Upload the ecs-sync distribution zip and UI jar file to the VM.
     - Get these files from the latest release page [here](https://github.com/EMCECS/ecs-sync/releases).
