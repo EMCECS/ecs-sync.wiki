@@ -1,10 +1,10 @@
-The following is the complete syntax of the CLI arguments for 3.2.6.  Note that you can also generate this text simply by running:
-```java -jar ecs-sync-3.2.6.jar --help```
+The following is the complete syntax of the CLI arguments for 3.4.2.  Note that you can also generate this text simply by running:
+```java -jar ecs-sync-3.4.2.jar --help```
 
-Full 3.2.6 CLI syntax:
+Full 3.4.2 CLI syntax:
 
 ```
-EcsSync v3.2.6
+EcsSync v3.4.2
 usage: java -jar ecs-sync.jar -source <source-uri> [-filters
             <filter1>[,<filter2>,...]] -target <target-uri> [options]
 Common options:
@@ -31,6 +31,13 @@ Common options:
                                               don't need a value here)
     --db-enc-password <db-enc-password>       Specifies the encrypted password
                                               for the MySQL database
+    --db-enhanced-details-enabled             Specifies whether the DB should
+                                              included enhanced details, like
+                                              source/target MD5 checksum,
+                                              retention durations, etc. Note
+                                              this will cause the DB to consume
+                                              more storage and may add some
+                                              latency to each copy operation
     --db-file <db-file>                       Enables the Sqlite database
                                               engine and specifies the file to
                                               hold the status database. A
@@ -146,6 +153,11 @@ Common options:
                                               line. This entire line is
                                               available to each plugin as a raw
                                               string
+    --source-list-file-raw-values             Whether to treat the lines in the
+                                              sourceListFile as raw values (do
+                                              not do any parsing to remove
+                                              comments, escapes, or trim white
+                                              space). Default is false
     --sync-acl                                Sync ACL information when syncing
                                               objects (in supported plugins)
     --sync-retention-expiration               Sync retention/expiration
@@ -218,19 +230,20 @@ The contents of the archive are the objects. To preserve object metadata on the
     --store-metadata.
     NOTE: Storage options must be prefixed by source- or target-, depending on
     which role they assume
-    --delete-check-script <delete-check-script>   when --delete-source is used,
+    --delete-check-script <delete-check-script>   When --delete-source is used,
                                                   add this option to execute an
                                                   external script to check
                                                   whether a file should be
                                                   deleted.  If the process
                                                   exits with return code zero,
                                                   the file is safe to delete.
-    --delete-older-than <delete-age>              when --delete-source is used,
+    --delete-older-than <delete-age>              When --delete-source is used,
                                                   add this option to only
                                                   delete files that have been
                                                   modified more than
-                                                  <delete-age> milliseconds ago
-    --excluded-paths <regex-pattern>              a list of regular expressions
+                                                  <delete-age> milliseconds
+                                                  ago.
+    --excluded-paths <regex-pattern>              A list of regular expressions
                                                   to search against the full
                                                   file path.  If the path
                                                   matches, the file will be
@@ -243,29 +256,38 @@ The contents of the archive are the objects. To preserve object metadata on the
                                                   .*/\.snapshot. Specify
                                                   multiple entries by repeating
                                                   the CLI option or using
-                                                  multiple lines in the UI form
-    --follow-links                                instead of preserving
+                                                  multiple lines in the UI
+                                                  form.
+    --follow-links                                Instead of preserving
                                                   symbolic links, follow them
-                                                  and sync the actual files
-    --include-base-dir                            by default, the base
+                                                  and sync the actual files.
+    --include-base-dir                            By default, the base
                                                   directory is not included as
                                                   part of the sync (only its
                                                   children are). enable this to
-                                                  sync the base directory
-    --modified-since <yyyy-MM-ddThh:mm:ssZ>       only look at files that have
+                                                  sync the base directory.
+    --modified-since <yyyy-MM-ddThh:mm:ssZ>       Only look at files that have
                                                   been modified since the
                                                   specifiec date/time.
                                                   Date/time should be provided
                                                   in ISO-8601 UTC format (i.e.
-                                                  2015-01-01T04:30:00Z)
-    --store-metadata                              when used as a target, stores
+                                                  2015-01-01T04:30:00Z).
+    --no-relative-link-targets                    By default, any symbolic link
+                                                  targets that point to an
+                                                  absolute path within the
+                                                  primary source directory will
+                                                  be changed to a (more
+                                                  portable) relative path.
+                                                  Turn this option off to keep
+                                                  the target path as-is.
+    --store-metadata                              When used as a target, stores
                                                   source metadata in a json
                                                   file, since filesystems have
-                                                  no concept of user metadata
-    --use-absolute-path                           uses the absolute path to the
+                                                  no concept of user metadata.
+    --use-absolute-path                           Uses the absolute path to the
                                                   file when storing it instead
                                                   of the relative path from the
-                                                  source dir
+                                                  source dir.
 
 Atmos (atmos:)
     The Atmos plugin is triggered by the URI pattern:
@@ -278,6 +300,13 @@ If you want to software load balance across multiple hosts, you can provide a
     which role they assume
     --access-type <access-type>             The access method to locate objects
                                             (objectspace or namespace)
+    --include-top-folder                    (only applies to namespace) By
+                                            default, only the children of the
+                                            specified namespace folder will be
+                                            synced. Enable this to include the
+                                            top folder when syncing. Useful
+                                            when there is metadata on that
+                                            folder (i.e. GeoDrive)
     --no-encode-utf8                        By default, metadata and header
                                             values are URL-encoded in UTF-8.
                                             Use this option to disable encoding
@@ -319,7 +348,10 @@ S3 (s3:)
     pattern:
 s3:[http[s]://]access_key:secret_key@[host[:port]]/bucket[/root-prefix]
 Scheme, host and port are all optional. If omitted,
-    https://s3.amazonaws.com:443 is assumed. keyPrefix (optional) is the prefix
+    https://s3.amazonaws.com:443 is assumed. sessionToken (optional) is
+    required for STS session credentials. profile (optional) will allow profile
+    credentials provider. useDefaultCredentialsProvider (optional) enables the
+    AWS default credentials provider chain. keyPrefix (optional) is the prefix
     under which to start enumerating or writing keys within the bucket, e.g.
     dir1/. If omitted, the root of the bucket is assumed.
     NOTE: Storage options must be prefixed by source- or target-, depending on
@@ -330,6 +362,18 @@ Scheme, host and port are all optional. If omitted,
     --disable-v-hosts                       Specifies whether virtual hosted
                                             buckets will be disabled (and
                                             path-style buckets will be used)
+    --excluded-keys <regex-pattern>         A list of regular expressions to
+                                            search against the full object key.
+                                            If the key matches, the object will
+                                            not be included in the enumeration.
+                                            Since this is a regular expression,
+                                            take care to escape special
+                                            characters.  For example, to
+                                            exclude all .md5 checksums, the
+                                            pattern would be .*\.md5. Specify
+                                            multiple entries by repeating the
+                                            CLI option or XML element, or using
+                                            multiple lines in the UI form
     --include-versions                      Transfer all versions of every
                                             object. NOTE: this will overwrite
                                             all versions of each source key in
@@ -347,12 +391,52 @@ Scheme, host and port are all optional. If omitted,
     --mpu-threshold-mb <size-in-MB>         Sets the size threshold (in MB)
                                             when an upload shall become a
                                             multipart upload
+    --no-url-decode-keys                    In bucket list operations, the
+                                            encoding-type=url parameter is
+                                            always sent (to request safe
+                                            encoding of keys). By default,
+                                            object keys in bucket listings are
+                                            then URL-decoded. Disable this for
+                                            S3-compatible systems that do not
+                                            support the encoding-type
+                                            parameter, so that keys are pulled
+                                            verbatim out of the XML. Note:
+                                            disabling this on systems that *do*
+                                            support the parameter may provide
+                                            corrupted key names in the bucket
+                                            list.
     --preserve-directories                  If enabled, directories are stored
                                             in S3 as empty objects to preserve
                                             empty dirs and metadata from the
                                             source
+    --profile <profile>                     The profile name to use when
+                                            providing credentials in a
+                                            configuration file (via
+                                            useDefaultCredentialsProvider)
+    --region <region>                       Overrides the AWS region that would
+                                            be inferred from the endpoint
+    --session-token <session-token>         The session token to use with
+                                            temporary credentials
     --socket-timeout-ms <timeout-ms>        Sets the socket timeout in
                                             milliseconds (default is 50000ms)
+    --use-default-credentials-provider      Use S3 default credentials
+                                            provider. See
+                                            https://docs.aws.amazon.com/AWSJava
+                                            SDK/latest/javadoc/com/amazonaws/au
+                                            th/DefaultAWSCredentialsProviderCha
+                                            in.html
+
+Azure Blob (azure-blob:) -- Source Only
+    Reads content from an Azure Blob Storage. This plugin is triggered by the
+    pattern:
+DefaultEndpointsProtocol=https;AccountName=[containerName];AccountKey=[accountK
+    ey];EndpointSuffix=core.windows.net
+Note that this plugin only used as target which need to be sync.
+Please run the sync without mpu when target is Azure blob storage.
+    NOTE: Storage options must be prefixed by source- or target-, depending on
+    which role they assume
+    --include-snap-shots   Enable to transfer all snapshots of every blob
+                           object
 
 CAS (cas:)
     The CAS plugin is triggered by the URI pattern:
@@ -415,6 +499,15 @@ Note that <name> should be of the format <subtenant_id>:<uid> when connecting
                                                   should be provided in
                                                   ISO-8601 UTC format (i.e.
                                                   2015-01-01T04:30:00Z)
+    --synchronize-clip-close                      EXPERIMENTAL - option to
+                                                  serialize all selected calls
+                                                  to the CAS SDK
+    --synchronize-clip-open                       EXPERIMENTAL - option to
+                                                  serialize all selected calls
+                                                  to the CAS SDK
+    --synchronize-clip-write                      EXPERIMENTAL - option to
+                                                  serialize all selected calls
+                                                  to the CAS SDK
 
 ECS S3 (ecs-s3:)
     Reads and writes content from/to an ECS S3 bucket. This plugin is triggered
@@ -427,10 +520,6 @@ Scheme, host and port are all required. key-prefix (optional) is the prefix
     If omitted the root of the bucket will be enumerated or written to.
     NOTE: Storage options must be prefixed by source- or target-, depending on
     which role they assume
-    --apache-client-enabled                    Enable this if you have disabled
-                                               MPU and have objects larger than
-                                               2GB (the limit for the native
-                                               Java HTTP client)
     --create-bucket                            By default, the target bucket
                                                must exist. This option will
                                                create it if it does not
@@ -460,6 +549,17 @@ Scheme, host and port are all required. key-prefix (optional) is the prefix
     --mpu-threshold-mb <size-in-MB>            Sets the size threshold (in MB)
                                                when an upload shall become a
                                                multipart upload
+    --no-apache-client-enabled                 Disabling this will use the
+                                               native Java HTTP protocol
+                                               handler, which can be faster in
+                                               some situations, but is buggy
+    --no-reset-invalid-content-type            By default, any invalid
+                                               content-type is reset to the
+                                               default
+                                               (application/octet-stream). Turn
+                                               this off to fail these objects
+                                               (ECS does not allow invalid
+                                               content-types)
     --no-smart-client                          The smart-client is enabled by
                                                default. Use this option to turn
                                                it off when using a load
@@ -477,8 +577,7 @@ Scheme, host and port are all required. key-prefix (optional) is the prefix
                                                milliseconds (default is
                                                15000ms)
     --socket-read-timeout-ms <timeout-ms>      Sets the read timeout in
-                                               milliseconds (default is
-                                               60000ms)
+                                               milliseconds (default is 0ms)
     --url-encode-keys                          Enables URL-encoding of object
                                                keys in bucket listings. Use
                                                this if a source bucket has
@@ -496,19 +595,20 @@ If the URL refers to a file, only that file will be synced. If a directory is
     back preserved metadata, use --store-metadata.
     NOTE: Storage options must be prefixed by source- or target-, depending on
     which role they assume
-    --delete-check-script <delete-check-script>   when --delete-source is used,
+    --delete-check-script <delete-check-script>   When --delete-source is used,
                                                   add this option to execute an
                                                   external script to check
                                                   whether a file should be
                                                   deleted.  If the process
                                                   exits with return code zero,
                                                   the file is safe to delete.
-    --delete-older-than <delete-age>              when --delete-source is used,
+    --delete-older-than <delete-age>              When --delete-source is used,
                                                   add this option to only
                                                   delete files that have been
                                                   modified more than
-                                                  <delete-age> milliseconds ago
-    --excluded-paths <regex-pattern>              a list of regular expressions
+                                                  <delete-age> milliseconds
+                                                  ago.
+    --excluded-paths <regex-pattern>              A list of regular expressions
                                                   to search against the full
                                                   file path.  If the path
                                                   matches, the file will be
@@ -521,29 +621,38 @@ If the URL refers to a file, only that file will be synced. If a directory is
                                                   .*/\.snapshot. Specify
                                                   multiple entries by repeating
                                                   the CLI option or using
-                                                  multiple lines in the UI form
-    --follow-links                                instead of preserving
+                                                  multiple lines in the UI
+                                                  form.
+    --follow-links                                Instead of preserving
                                                   symbolic links, follow them
-                                                  and sync the actual files
-    --include-base-dir                            by default, the base
+                                                  and sync the actual files.
+    --include-base-dir                            By default, the base
                                                   directory is not included as
                                                   part of the sync (only its
                                                   children are). enable this to
-                                                  sync the base directory
-    --modified-since <yyyy-MM-ddThh:mm:ssZ>       only look at files that have
+                                                  sync the base directory.
+    --modified-since <yyyy-MM-ddThh:mm:ssZ>       Only look at files that have
                                                   been modified since the
                                                   specifiec date/time.
                                                   Date/time should be provided
                                                   in ISO-8601 UTC format (i.e.
-                                                  2015-01-01T04:30:00Z)
-    --store-metadata                              when used as a target, stores
+                                                  2015-01-01T04:30:00Z).
+    --no-relative-link-targets                    By default, any symbolic link
+                                                  targets that point to an
+                                                  absolute path within the
+                                                  primary source directory will
+                                                  be changed to a (more
+                                                  portable) relative path.
+                                                  Turn this option off to keep
+                                                  the target path as-is.
+    --store-metadata                              When used as a target, stores
                                                   source metadata in a json
                                                   file, since filesystems have
-                                                  no concept of user metadata
-    --use-absolute-path                           uses the absolute path to the
+                                                  no concept of user metadata.
+    --use-absolute-path                           Uses the absolute path to the
                                                   file when storing it instead
                                                   of the relative path from the
-                                                  source dir
+                                                  source dir.
 
 NFS (nfs:)
     The nfs plugin reads/writes data from/to an nfs file or directory. It is
@@ -652,73 +761,185 @@ If you wish to migrate ACLs with your data, you will always need this plugin
     Note: If you simply want to take the default ACL of the target system,
     there is no need for this filter; just don't sync ACLs (this is the default
     behavior)
-    --acl-add-grants <acl-add-grants>         Adds a list of grants to all
-                                              objects synced to the target
-                                              system. Syntax is like so
-                                              (repeats are allowed):
-                                              group.<target_group>=<target_perm
-                                              >
-                                              user.<target_user>=<target_perm>
-                                              You can specify multiple entries
-                                              by repeating the CLI option or
-                                              using multiple lines in the UI
-                                              form
-    --acl-append-domain <acl-append-domain>   Appends a directory realm/domain
-                                              to each user that is mapped.
-                                              Useful when mapping POSIX users
-                                              to LDAP identities
-    --acl-map-file <acl-map-file>             Path to a file that contains the
-                                              mapping of identities and
-                                              permissions from source to
-                                              target. Each entry is on a
-                                              separate  line and specifies a
-                                              group/user/permission source and
-                                              target name[s] like so:
-                                              group.<source_group>=<target_grou
-                                              p>
-                                              user.<source_user>=<target_user>
-                                              permission.<source_perm>=<target_
-                                              perm>[,<target_perm>..]
-                                              You can also pare down
-                                              permissions that are redundant in
-                                              the target system by using
-                                              permission groups. I.e.:
-                                              permission1.WRITE=READ_WRITE
-                                              permission1.READ=READ
-                                              will pare down separate READ and
-                                              WRITE permissions into one
-                                              READ_WRITE/READ (note the
-                                              ordering by priority). Groups are
-                                              processed before straight
-                                              mappings. Leave the target value
-                                              blank to flag an
-                                              identity/permission that should
-                                              be removed (perhaps it does not
-                                              exist in the target system)
-    --acl-strip-domain                        Strips the directory realm/domain
-                                              from each user that is mapped.
-                                              Useful when mapping LDAP
-                                              identities to POSIX users
-    --acl-strip-groups                        Drops all groups from each
-                                              object's ACL. Use with
-                                              --acl-add-grants to add specific
-                                              group grants instead
-    --acl-strip-users                         Drops all users from each
-                                              object's ACL. Use with
-                                              --acl-add-grants to add specific
-                                              user grants instead
+    --acl-add-grants <acl-add-grants>               Adds a list of grants to
+                                                    all objects synced to the
+                                                    target system. Syntax is
+                                                    like so (repeats are
+                                                    allowed):
+                                                    group.<target_group>=<targe
+                                                    t_perm>
+                                                    user.<target_user>=<target_
+                                                    perm>
+                                                    You can specify multiple
+                                                    entries by repeating the
+                                                    CLI option or using
+                                                    multiple lines in the UI
+                                                    form
+    --acl-append-domain <acl-append-domain>         Appends a directory
+                                                    realm/domain to each user
+                                                    that is mapped. Useful when
+                                                    mapping POSIX users to LDAP
+                                                    identities
+    --acl-map-file <acl-map-file>                   Path to a file that
+                                                    contains the mapping of
+                                                    identities and permissions
+                                                    from source to target. Each
+                                                    entry is on a separate
+                                                    line and specifies a
+                                                    group/user/permission
+                                                    source and target name[s]
+                                                    like so:
+                                                    group.<source_group>=<targe
+                                                    t_group>
+                                                    user.<source_user>=<target_
+                                                    user>
+                                                    permission.<source_perm>=<t
+                                                    arget_perm>[,<target_perm>.
+                                                    .]
+                                                    You can also pare down
+                                                    permissions that are
+                                                    redundant in the target
+                                                    system by using permission
+                                                    groups. I.e.:
+                                                    permission1.WRITE=READ_WRIT
+                                                    E
+                                                    permission1.READ=READ
+                                                    will pare down separate
+                                                    READ and WRITE permissions
+                                                    into one READ_WRITE/READ
+                                                    (note the ordering by
+                                                    priority). Groups are
+                                                    processed before straight
+                                                    mappings. Leave the target
+                                                    value blank to flag an
+                                                    identity/permission that
+                                                    should be removed (perhaps
+                                                    it does not exist in the
+                                                    target system)
+    --acl-map-instructions <acl-map-instructions>   The mapping of identities
+                                                    and permissions from source
+                                                    to target. Each entry is on
+                                                    a separate line and
+                                                    specifies a
+                                                    group/user/permission
+                                                    source and target name[s]
+                                                    like so:
+                                                    group.<source_group>=<targe
+                                                    t_group>
+                                                    user.<source_user>=<target_
+                                                    user>
+                                                    permission.<source_perm>=<t
+                                                    arget_perm>[,<target_perm>.
+                                                    .]
+                                                    You can also pare down
+                                                    permissions that are
+                                                    redundant in the target
+                                                    system by using permission
+                                                    groups. I.e.:
+                                                    permission1.WRITE=READ_WRIT
+                                                    E
+                                                    permission1.READ=READ
+                                                    will pare down separate
+                                                    READ and WRITE permissions
+                                                    into one READ_WRITE/READ
+                                                    (note the ordering by
+                                                    priority). Groups are
+                                                    processed before straight
+                                                    mappings. Leave the target
+                                                    value blank to flag an
+                                                    identity/permission that
+                                                    should be removed (perhaps
+                                                    it does not exist in the
+                                                    target system)
+    --acl-strip-domain                              Strips the directory
+                                                    realm/domain from each user
+                                                    that is mapped. Useful when
+                                                    mapping LDAP identities to
+                                                    POSIX users
+    --acl-strip-groups                              Drops all groups from each
+                                                    object's ACL. Use with
+                                                    --acl-add-grants to add
+                                                    specific group grants
+                                                    instead
+    --acl-strip-users                               Drops all users from each
+                                                    object's ACL. Use with
+                                                    --acl-add-grants to add
+                                                    specific user grants
+                                                    instead
+
+CAS Single Blob Extractor (cas-extractor)
+    Extracts a single blob from each CAS clip (must use CAS source). If more
+    than one blob is found in a clip, an error is thrown and the clip will not
+    be migrated. Please specify what should be used as the relative path/name
+    of each object: the clip ID (CA of the clip), the value of a tag attribute,
+    or provided in the source list file (in CSV format:
+    {clip-id},{relative-path}). Tag attributes will be migrated as user
+    metadata, but names are limited to the US-ASCII charset - choose an
+    appropriate behavior for migrating invalid attribute names. NOTE: When
+    changing protocols, applications must be updated to integrate with the new
+    protocol and database references may need updating to use the new object
+    identifiers.
+    --attribute-name-behavior <attribute-name-behavior>   Indicate how to
+                                                          handle attribute name
+                                                          characters outside
+                                                          US-ASCII charset.
+                                                          When bad characters
+                                                          are encountered, you
+                                                          can fail the clip
+                                                          (don't migrate clip),
+                                                          skip moving the bad
+                                                          attribute name as
+                                                          user metadata (still
+                                                          migrating clip) or
+                                                          replace bad attribute
+                                                          name characters with
+                                                          '-' (still migrating
+                                                          clip). If character
+                                                          replacement is
+                                                          necessary, original
+                                                          attribute names will
+                                                          be saved in the
+                                                          "x-emc-invalid-meta-n
+                                                          ames" field as a
+                                                          comma-delimited list
+    --no-missing-blobs-are-empty-files                    By default, if a clip
+                                                          does not have a blob
+                                                          and meets all other
+                                                          criteria, it will be
+                                                          treated as an empty
+                                                          file. Disable this to
+                                                          fail the clip in that
+                                                          case
+    --path-attribute <path-attribute-name>                The name of the tag
+                                                          attribute that holds
+                                                          the path. Use with
+                                                          pathSource: Attribute
+    --path-source <path-source>                           Identifies where the
+                                                          path information for
+                                                          the object is stored.
+                                                          Can be pulled from
+                                                          the source list file
+                                                          as the 2nd CSV
+                                                          column, or from an
+                                                          attribute value
+                                                          somewhere in the
+                                                          clip, or it can just
+                                                          be the clip ID (CA).
+                                                          Default is the clip
+                                                          ID
 
 CIFS-ECS Ingest Filter (cifs-ecs-ingester)
     Ingests CIFS attribute and security descriptor metadata so it is compatible
-    with CIFS-ECS. NOTE: this filter requires a specifically formatted CSV file
-    as the source list file. The format is:
+    with CIFS-ECS. NOTE: typically, this filter requires a specifically
+    formatted CSV file as the source list file. The format is:
     [source-id],[relative-path-name],[cifs-ecs-encoding],[original-name],[file-
     attributes],[security-descriptor]
     --no-file-metadata-required   by default, file metadata must be extracted
                                   from the source CIFS share and provided in
                                   the source file list. this is the only way to
                                   get the CIFS security descriptor and extended
-                                  attributes
+                                  attributes. you can disable this if you are
+                                  ingesting from a GeoDrive Atmos subtenant
 
 CUA Extraction Filter (cua-extractor)
     Extracts CUA files directly from CAS clips (must use CAS source). NOTE:
@@ -832,23 +1053,29 @@ NOTE: this filter will remove any extended properties from storage plugins
                                            which to cache files
 
 Metadata Filter (metadata)
-    Allows adding regular and listable (Atmos only) metadata to each object
-    --add-listable-metadata <name=value>   Adds listable metadata to every
-                                           object. You can specify multiple
-                                           name/value pairs by repeating the
-                                           CLI option or using multiple lines
-                                           in the UI form
-    --add-metadata <name=value>            Adds regular metadata to every
-                                           object. You can specify multiple
-                                           name/value pairs by repeating the
-                                           CLI option or using multiple lines
-                                           in the UI form
-    --remove-all-user-metadata             Removes *all* user metadata from
-                                           every object
-    --remove-metadata <name,name,...>      Removes metadata from every object.
-                                           You can specify multiple names by
-                                           repeating the CLI option or using
-                                           multiple lines in the UI form
+    Allows adding regular and listable (Atmos only) metadata to each object.
+    --add-listable-metadata <name=value>       Adds listable metadata to every
+                                               object. You can specify multiple
+                                               name/value pairs by repeating
+                                               the CLI option or using multiple
+                                               lines in the UI form.
+    --add-metadata <name=value>                Adds regular metadata to every
+                                               object. You can specify multiple
+                                               name/value pairs by repeating
+                                               the CLI option or using multiple
+                                               lines in the UI form.
+    --change-metadata-keys <oldName=newName>   Changes metadata keys on every
+                                               object. You can specify multiple
+                                               old/new key names by repeating
+                                               the CLI option or using multiple
+                                               lines in the UI form.
+    --remove-all-user-metadata                 Removes *all* user metadata from
+                                               every object.
+    --remove-metadata <name,name,...>          Removes metadata from every
+                                               object. You can specify multiple
+                                               names by repeating the CLI
+                                               option or using multiple lines
+                                               in the UI form.
 
 Override Mimetype (override-mimetype)
     This plugin allows you to override the default mimetype of objects getting
@@ -896,10 +1123,35 @@ Restore Preserved ACLs (restore-acl)
 Restore File Attributes (restore-file-attributes)
     This plugin will restore POSIX file attributes that were previously
     preserved in metadata on the object
-
+    --no-fail-on-parse-error   by default, if an error occurs parsing the
+                               attribute metadata, this will fail the object.
+                               disable this to only show a warning in that case
 
 Shell Command Filter (shell-command)
-    Executes a shell command after each successful transfer. The command will
-    be given two arguments: the source identifier and the target identifier
+    Executes a shell command for each object transferred. The command will be
+    given one or two arguments, depending on when it is executed: the source
+    identifier is always the first argument. The target identifier is the
+    second argument only if the command is executed after sending the object to
+    the target (otherwise it will be null). By default, the command will
+    execute before sending the object to the target storage, but that can be
+    changed by setting the executeAfterSending option.
+    --execute-after-sending             Specifies whether the shell command
+                                        should be executed after sending the
+                                        object to the target storage. By
+                                        default it is executed before sending
+                                        the object
+    --no-fail-on-non-zero-exit          By default, any non-zero exit status
+                                        from the command will cause the object
+                                        to fail the sync. Disable this option
+                                        to allow a non-zero status to be marked
+                                        a success. Note: if executeAfterSending
+                                        is false (default) and the command
+                                        returns a non-zero exit status, the
+                                        object will not be sent to the target
+    --retry-on-fail                     By default, if failOnNonZeroExit is
+                                        true, a failure of the script is
+                                        flagged as NOT retryable. If you script
+                                        failures to be retried, set this to
+                                        true
     --shell-command <path-to-command>   The shell command to execute
 ```
