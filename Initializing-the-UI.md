@@ -1,22 +1,26 @@
 _**3.1+**_
 ## Quick Start
 
-To quickly start using the ecs-sync UI, load the home page in a browser (`https://{vm_ip}`).  The default login is `admin/ecs-sync`.  On first login, you may see an error about a missing configuration and be brought to the Config tab.
+Before using the UI, it is critical that you set a password.  The password is set by running the following command on the ecs-sync VM:
+
+    sudo htpasswd /etc/httpd/.htpasswd admin
+
+This will set the password for the `admin` user.  By default, the UI uses Apache's built-in BASIC authentication implementation (encrypted over TLS), but you can alternatively configure authentication yourself to whatever mechanism Apache supports, by editing the `/etc/httpd/conf.d/ecs-sync.conf` file.
+
+To quickly start using the ecs-sync UI, load the home page in a browser (`https://{vm_ip}`).  Login using the credentials you set above.  On first login, you may see an error about a missing configuration and be brought to the Config tab.
 
 ## Configuration Tab
 
-On first login, or after a restart, you may see an error about missing configuration.  If this is the first time you've loaded the UI on this VM, you will need to type in an alert email address (if you won't use scheduling or alerts, this doesn't have to be real).  Then click **Save & Write Configuration to Storage**.  That's it!  The UI is now ready to use.
+On first login, you may see an error about a missing configuration.  If this is the first time you've loaded the UI on this VM, you will need to click **Save & Write Configuration to Storage**.  That's it!  The UI is now ready to use.
 
-If you have already configured an alert address and the service or VM has simply been restarted, you may click on **Read Configuration from Disk**.
-
-_NOTE: If you are using an ECS bucket for ecs-sync config storage, you will need to provide the endpoint and credentials after each restart (**Write** the config once in the beginning, then **Read** the config on each subsequent restart)._
+_NOTE: If you are redeploying an ecs-sync VM that was using an ECS bucket for config storage, you will need to provide the endpoint and credentials, then **Read** the config to restore the previous configuration and history._
 
 ## Configure SMTP Server for Alerts
 
 _NOTE: Alerts only apply to scheduled sync jobs. If you are not using the scheduler, no alerts will be sent._  
 _NOTE: If you are working on a PS migration, please make use of xDoctor's reporting features._
 
-To configure the SMTP server for alerts, you must edit the following lines of the `/opt/emc/ecs-sync/application-production.yml` file:
+To configure alerts, you must set an alert email in the configuration, and edit the following lines of the `/opt/emc/ecs-sync/application-production.yml` file:
 
     grails:
         mail:
