@@ -30,5 +30,5 @@ The installation scripts will install a number of dependencies, including Sqlite
 1. If you are performing any CAS migrations, install the [CAS SDK](https://developer-content.emc.com/downloads/centera/download.htm).
 1. If you are writing to a filesystem (NFS, SMB, etc.), install [iozone](http://www.iozone.org/) to test write performance.
     - You should build an RPM from the SRPM, since there is no published package available for RedHat.
-1. If you are writing to ECS via S3, install [bucket-perf](http://130753149435015067.public.ecstestdrive.com/share/bucket-perf-3.2.jar) to test S3 write performance.
+1. If you are writing to ECS via S3, install [bucket-perf](http://130753149435015067.public.ecstestdrive.com/share/bucket-perf-3.3.jar) to test S3 write performance.
     - This is just a self-executing jar file, so place it in an accessible location on the VM.
