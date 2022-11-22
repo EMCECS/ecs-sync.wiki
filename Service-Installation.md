@@ -27,7 +27,7 @@ The installation scripts will install a number of dependencies, including Sqlite
 1. Run the ecs-sync install script.
     - This will install the ecs-sync and ecs-sync-ui services.  If you are running 2.1 in CLI-only, you can skip this step.
     - From within the distribution folder, run as root (or with `sudo`) `ova/install.sh`.
-1. If you are performing any CAS migrations, install the [CAS SDK](https://developer-content.emc.com/downloads/centera/download.htm).
+1. If you are performing any CAS migrations, install the [CAS SDK](https://www.dell.com/support/home/en-uk/product-support/product/centera-sdk/drivers).
 1. If you are writing to a filesystem (NFS, SMB, etc.), install [iozone](http://www.iozone.org/) to test write performance.
     - You should build an RPM from the SRPM, since there is no published package available for RedHat.
 1. If you are writing to ECS via S3, install [bucket-perf](http://130753149435015067.public.ecstestdrive.com/share/bucket-perf-3.3.jar) to test S3 write performance.
