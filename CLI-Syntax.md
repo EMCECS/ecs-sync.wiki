@@ -1,10 +1,10 @@
 The following is the complete syntax of the CLI arguments for 3.5.2.  Note that you can also generate this text simply by running:
-```java -jar ecs-sync-3.5.2.jar --help```
+```java -jar ecs-sync-3.5.3.jar --help```
 
-Full 3.5.2 CLI syntax:
+Full 3.5.3 CLI syntax:
 
 ```
-EcsSync v3.5.2
+EcsSync v3.5.3
 usage: java -jar ecs-sync.jar -source <source-uri> [-filters
             <filter1>[,<filter2>,...]] -target <target-uri> [options]
 Common options:
@@ -264,76 +264,6 @@ Common options:
 
 Available plugins are listed below along with any custom options they may have
 
-Filesystem (file:)
-    The filesystem plugin reads/writes data from/to a file or directory. It is
-    triggered by the URI:
-file://<path>, e.g. file:///home/user/myfiles
-If the URL refers to a file, only that file will be synced. If a directory is
-    specified, the contents of the directory will be synced.  Unless the
-    --non-recursive flag is set, the subdirectories will also be recursively
-    synced. To preserve object metadata on the target filesystem, or to read
-    back preserved metadata, use --store-metadata.
-    NOTE: Storage options must be prefixed by source- or target-, depending on
-    which role they assume
-    --delete-check-script <delete-check-script>   When --delete-source is used,
-                                                  add this option to execute an
-                                                  external script to check
-                                                  whether a file should be
-                                                  deleted.  If the process
-                                                  exits with return code zero,
-                                                  the file is safe to delete.
-    --delete-older-than <delete-age>              When --delete-source is used,
-                                                  add this option to only
-                                                  delete files that have been
-                                                  modified more than
-                                                  <delete-age> milliseconds
-                                                  ago.
-    --excluded-paths <regex-pattern>              A list of regular expressions
-                                                  to search against the full
-                                                  file path.  If the path
-                                                  matches, the file will be
-                                                  skipped.  Since this is a
-                                                  regular expression, take care
-                                                  to escape special characters.
-                                                  For example, to exclude all
-                                                  .snapshot directories, the
-                                                  pattern would be
-                                                  .*/\.snapshot. Specify
-                                                  multiple entries by repeating
-                                                  the CLI option or using
-                                                  multiple lines in the UI
-                                                  form.
-    --follow-links                                Instead of preserving
-                                                  symbolic links, follow them
-                                                  and sync the actual files.
-    --include-base-dir                            By default, the base
-                                                  directory is not included as
-                                                  part of the sync (only its
-                                                  children are). enable this to
-                                                  sync the base directory.
-    --modified-since <yyyy-MM-ddThh:mm:ssZ>       Only look at files that have
-                                                  been modified since the
-                                                  specifiec date/time.
-                                                  Date/time should be provided
-                                                  in ISO-8601 UTC format (i.e.
-                                                  2015-01-01T04:30:00Z).
-    --no-relative-link-targets                    By default, any symbolic link
-                                                  targets that point to an
-                                                  absolute path within the
-                                                  primary source directory will
-                                                  be changed to a (more
-                                                  portable) relative path.
-                                                  Turn this option off to keep
-                                                  the target path as-is.
-    --store-metadata                              When used as a target, stores
-                                                  source metadata in a json
-                                                  file, since filesystems have
-                                                  no concept of user metadata.
-    --use-absolute-path                           Uses the absolute path to the
-                                                  file when storing it instead
-                                                  of the relative path from the
-                                                  source dir.
-
 Archive File (archive:)
     The archive plugin reads/writes data from/to an archive file (tar, zip,
     etc.) It is triggered by an archive URL:
@@ -403,98 +333,75 @@ The contents of the archive are the objects. To preserve object metadata on the
                                                   of the relative path from the
                                                   source dir.
 
-ECS S3 (ecs-s3:)
-    Reads and writes content from/to an ECS S3 bucket. This plugin is triggered
-    by the pattern:
-ecs-s3:http[s]://access_key:secret_key@hosts/bucket[/key-prefix] where hosts =
-    host[,host][,..] or vdc-name(host,..)[,vdc-name(host,..)][,..] or
-    load-balancer[:port]
-Scheme, host and port are all required. key-prefix (optional) is the prefix
-    under which to start enumerating or writing within the bucket, e.g. dir1/.
-    If omitted the root of the bucket will be enumerated or written to. Note
-    that MPUs now use a shared thread pool per plugin instance, the size of
-    which matches the threadCount setting in the main options - so
-    mpuThreadCount here has no effect.
+Filesystem (file:)
+    The filesystem plugin reads/writes data from/to a file or directory. It is
+    triggered by the URI:
+file://<path>, e.g. file:///home/user/myfiles
+If the URL refers to a file, only that file will be synced. If a directory is
+    specified, the contents of the directory will be synced.  Unless the
+    --non-recursive flag is set, the subdirectories will also be recursively
+    synced. To preserve object metadata on the target filesystem, or to read
+    back preserved metadata, use --store-metadata.
     NOTE: Storage options must be prefixed by source- or target-, depending on
     which role they assume
-    --create-bucket                            By default, the target bucket
-                                               must exist. This option will
-                                               create it if it does not
-    --enable-v-hosts                           Specifies whether virtual hosted
-                                               buckets will be used (default is
-                                               path-style buckets)
-    --geo-pinning-enabled                      Enables geo-pinning. This will
-                                               use a standard algorithm to
-                                               select a consistent VDC for each
-                                               object key or bucket name
-    --include-versions                         Enable to transfer all versions
-                                               of every object. NOTE: this will
-                                               overwrite all versions of each
-                                               source key in the target system
-                                               if any exist!
-    --mpu-enabled                              Enables multi-part upload (MPU).
-                                               Large files will be split into
-                                               multiple streams and (if
-                                               possible) sent in parallel
-    --mpu-part-size-mb <size-in-MB>            Sets the part size to use when
-                                               multipart upload is required
-                                               (objects over 5GB). Default is
-                                               128MB, minimum is 4MB
-    --mpu-resume-enabled                       Enables multi-part upload (MPU)
-                                               to be resumed from existing
-                                               uploaded parts.
-    --mpu-threshold-mb <size-in-MB>            Sets the size threshold (in MB)
-                                               when an upload shall become a
-                                               multipart upload
-    --no-apache-client-enabled                 Disabling this will use the
-                                               native Java HTTP protocol
-                                               handler, which can be faster in
-                                               some situations, but is buggy
-    --no-preserve-directories                  By default, directories are
-                                               stored in S3 as empty objects to
-                                               preserve empty dirs and metadata
-                                               from the source. Turn this off
-                                               to avoid copying directories.
-                                               Note that if this is turned off,
-                                               verification may fail for all
-                                               directory objects
-    --no-reset-invalid-content-type            By default, any invalid
-                                               content-type is reset to the
-                                               default
-                                               (application/octet-stream). Turn
-                                               this off to fail these objects
-                                               (ECS does not allow invalid
-                                               content-types)
-    --no-smart-client                          The smart-client is enabled by
-                                               default. Use this option to turn
-                                               it off when using a load
-                                               balancer or fixed set of nodes
-    --remote-copy                              If enabled, a remote-copy
-                                               command is issued instead of
-                                               streaming the data. Can only be
-                                               used when the source and target
-                                               is the same system
-    --session-token <session-token>            The STS Session Token, if using
-                                               temporary credentials to access
-                                               ECS
-    --socket-connect-timeout-ms <timeout-ms>   Sets the connection timeout in
-                                               milliseconds (default is
-                                               15000ms)
-    --socket-read-timeout-ms <timeout-ms>      Sets the read timeout in
-                                               milliseconds (default is 0ms)
-    --store-source-object-copy-markers         Enable this to store source
-                                               object copy markers (mtime and
-                                               ETag) in target user metadata.
-                                               This will mark the object such
-                                               that a subsequent copy job can
-                                               more accurately recognize if the
-                                               source object has already been
-                                               copied and skip it
-    --url-encode-keys                          Enables URL-encoding of object
-                                               keys in bucket listings. Use
-                                               this if a source bucket has
-                                               illegal XML characters in key
-                                               names
+    --delete-check-script <delete-check-script>   When --delete-source is used,
+                                                  add this option to execute an
+                                                  external script to check
+                                                  whether a file should be
+                                                  deleted.  If the process
+                                                  exits with return code zero,
+                                                  the file is safe to delete.
+    --delete-older-than <delete-age>              When --delete-source is used,
+                                                  add this option to only
+                                                  delete files that have been
+                                                  modified more than
+                                                  <delete-age> milliseconds
+                                                  ago.
+    --excluded-paths <regex-pattern>              A list of regular expressions
+                                                  to search against the full
+                                                  file path.  If the path
+                                                  matches, the file will be
+                                                  skipped.  Since this is a
+                                                  regular expression, take care
+                                                  to escape special characters.
+                                                  For example, to exclude all
+                                                  .snapshot directories, the
+                                                  pattern would be
+                                                  .*/\.snapshot. Specify
+                                                  multiple entries by repeating
+                                                  the CLI option or using
+                                                  multiple lines in the UI
+                                                  form.
+    --follow-links                                Instead of preserving
+                                                  symbolic links, follow them
+                                                  and sync the actual files.
+    --include-base-dir                            By default, the base
+                                                  directory is not included as
+                                                  part of the sync (only its
+                                                  children are). enable this to
+                                                  sync the base directory.
+    --modified-since <yyyy-MM-ddThh:mm:ssZ>       Only look at files that have
+                                                  been modified since the
+                                                  specifiec date/time.
+                                                  Date/time should be provided
+                                                  in ISO-8601 UTC format (i.e.
+                                                  2015-01-01T04:30:00Z).
+    --no-relative-link-targets                    By default, any symbolic link
+                                                  targets that point to an
+                                                  absolute path within the
+                                                  primary source directory will
+                                                  be changed to a (more
+                                                  portable) relative path.
+                                                  Turn this option off to keep
+                                                  the target path as-is.
+    --store-metadata                              When used as a target, stores
+                                                  source metadata in a json
+                                                  file, since filesystems have
+                                                  no concept of user metadata.
+    --use-absolute-path                           Uses the absolute path to the
+                                                  file when storing it instead
+                                                  of the relative path from the
+                                                  source dir.
 
 S3 (s3:)
     Represents storage in an Amazon S3 bucket. This plugin is triggered by the
@@ -660,6 +567,151 @@ Scheme, host and port are all optional. If omitted,
                                                         name will start with
                                                         .ecs-sync-write-access-
                                                         check-
+
+ECS S3 (ecs-s3:)
+    Reads and writes content from/to an ECS S3 bucket. This plugin is triggered
+    by the pattern:
+ecs-s3:http[s]://access_key:secret_key@hosts/bucket[/key-prefix] where hosts =
+    host[,host][,..] or vdc-name(host,..)[,vdc-name(host,..)][,..] or
+    load-balancer[:port]
+Scheme, host and port are all required. key-prefix (optional) is the prefix
+    under which to start enumerating or writing within the bucket, e.g. dir1/.
+    If omitted the root of the bucket will be enumerated or written to. Note
+    that MPUs now use a shared thread pool per plugin instance, the size of
+    which matches the threadCount setting in the main options - so
+    mpuThreadCount here has no effect.
+    NOTE: Storage options must be prefixed by source- or target-, depending on
+    which role they assume
+    --create-bucket                                     By default, the target
+                                                        bucket must exist. This
+                                                        option will create it
+                                                        if it does not
+    --default-retention-mode <default-retention-mode>   Specify the default
+                                                        Object Lock Retention
+                                                        Mode (Governance or
+                                                        Compliance) to be used
+                                                        if unavailable from
+                                                        source. Note: if
+                                                        Compliance mode is
+                                                        selected, a protected
+                                                        object can't be
+                                                        overwritten or deleted
+                                                        by any user, including
+                                                        root user.
+    --enable-v-hosts                                    Specifies whether
+                                                        virtual hosted buckets
+                                                        will be used (default
+                                                        is path-style buckets)
+    --geo-pinning-enabled                               Enables geo-pinning.
+                                                        This will use a
+                                                        standard algorithm to
+                                                        select a consistent VDC
+                                                        for each object key or
+                                                        bucket name
+    --include-versions                                  Enable to transfer all
+                                                        versions of every
+                                                        object. NOTE: this will
+                                                        overwrite all versions
+                                                        of each source key in
+                                                        the target system if
+                                                        any exist!
+    --mpu-enabled                                       Enables multi-part
+                                                        upload (MPU). Large
+                                                        files will be split
+                                                        into multiple streams
+                                                        and (if possible) sent
+                                                        in parallel
+    --mpu-part-size-mb <size-in-MB>                     Sets the part size to
+                                                        use when multipart
+                                                        upload is required
+                                                        (objects over 5GB).
+                                                        Default is 128MB,
+                                                        minimum is 4MB
+    --mpu-resume-enabled                                Enables multi-part
+                                                        upload (MPU) to be
+                                                        resumed from existing
+                                                        uploaded parts.
+    --mpu-threshold-mb <size-in-MB>                     Sets the size threshold
+                                                        (in MB) when an upload
+                                                        shall become a
+                                                        multipart upload
+    --no-apache-client-enabled                          Disabling this will use
+                                                        the native Java HTTP
+                                                        protocol handler, which
+                                                        can be faster in some
+                                                        situations, but is
+                                                        buggy
+    --no-preserve-directories                           By default, directories
+                                                        are stored in S3 as
+                                                        empty objects to
+                                                        preserve empty dirs and
+                                                        metadata from the
+                                                        source. Turn this off
+                                                        to avoid copying
+                                                        directories. Note that
+                                                        if this is turned off,
+                                                        verification may fail
+                                                        for all directory
+                                                        objects
+    --no-reset-invalid-content-type                     By default, any invalid
+                                                        content-type is reset
+                                                        to the default
+                                                        (application/octet-stre
+                                                        am). Turn this off to
+                                                        fail these objects (ECS
+                                                        does not allow invalid
+                                                        content-types)
+    --no-smart-client                                   The smart-client is
+                                                        enabled by default. Use
+                                                        this option to turn it
+                                                        off when using a load
+                                                        balancer or fixed set
+                                                        of nodes
+    --remote-copy                                       If enabled, a
+                                                        remote-copy command is
+                                                        issued instead of
+                                                        streaming the data. Can
+                                                        only be used when the
+                                                        source and target is
+                                                        the same system
+    --retention-type <retention-type>                   Specify Retention type
+                                                        to be used: S3 Object
+                                                        Lock, or ECS Classic
+                                                        Retention. Note: the
+                                                        retention type
+                                                        ObjectLock requires IAM
+                                                        users. The retention
+                                                        type Classic is not
+                                                        supported when source
+                                                        bucket enables S3
+                                                        Object Lock.
+    --session-token <session-token>                     The STS Session Token,
+                                                        if using temporary
+                                                        credentials to access
+                                                        ECS
+    --socket-connect-timeout-ms <timeout-ms>            Sets the connection
+                                                        timeout in milliseconds
+                                                        (default is 15000ms)
+    --socket-read-timeout-ms <timeout-ms>               Sets the read timeout
+                                                        in milliseconds
+                                                        (default is 0ms)
+    --store-source-object-copy-markers                  Enable this to store
+                                                        source object copy
+                                                        markers (mtime and
+                                                        ETag) in target user
+                                                        metadata. This will
+                                                        mark the object such
+                                                        that a subsequent copy
+                                                        job can more accurately
+                                                        recognize if the source
+                                                        object has already been
+                                                        copied and skip it
+    --url-encode-keys                                   Enables URL-encoding of
+                                                        object keys in bucket
+                                                        listings. Use this if a
+                                                        source bucket has
+                                                        illegal XML characters
+                                                        in key names
 
 Atmos (atmos:)
     The Atmos plugin is triggered by the URI pattern:
@@ -895,180 +947,6 @@ Simulated Storage for Testing (test:)
                                                 to generate random grants in
                                                 the ACL
 
-Encryption Filter (encrypt)
-    Encrypts object data using the Atmos Java SDK encryption standard
-    (https://community.emc.com/docs/DOC-34465). This method uses envelope
-    encryption where each object has its own symmetric key that is itself
-    encrypted using the master asymmetric key. As such, there are additional
-    metadata fields added to the object that are required for decrypting. Note
-    that currently, metadata is not encrypted
-    --encrypt-force-strong                        256-bit cipher strength is
-                                                  always used if available.
-                                                  this option will stop
-                                                  operations if strong ciphers
-                                                  are not available
-    --encrypt-key-alias <encrypt-key-alias>       the alias of the master
-                                                  encryption key within the
-                                                  keystore
-    --encrypt-keystore <keystore-file>            the .jks keystore file that
-                                                  holds the master encryption
-                                                  key
-    --encrypt-keystore-pass <keystore-password>   the keystore password
-    --encrypt-update-mtime                        by default, the modification
-                                                  time (mtime) of an object
-                                                  does not change when
-                                                  encrypted. set this flag to
-                                                  update the mtime. useful for
-                                                  in-place encryption when
-                                                  objects would not otherwise
-                                                  be overwritten due to
-                                                  matching timestamps
-    --fail-if-encrypted                           by default, if an object is
-                                                  already encrypted using this
-                                                  method, it will be passed
-                                                  through the filter chain
-                                                  untouched. set this flag to
-                                                  fail the object if it is
-                                                  already encrypted
-
-Decryption Filter (decrypt)
-    Decrypts object data using the Atmos Java SDK encryption standard
-    (https://community.emc.com/docs/DOC-34465). This method uses envelope
-    encryption where each object has its own symmetric key that is itself
-    encrypted using the master asymmetric key. As such, there are additional
-    metadata fields added to the object that are required for decrypting
-    --decrypt-keystore <keystore-file>            required. the .jks keystore
-                                                  file that holds the
-                                                  decryption keys. which key to
-                                                  use is actually stored in the
-                                                  object metadata
-    --decrypt-keystore-pass <keystore-password>   the keystore password
-    --decrypt-update-mtime                        by default, the modification
-                                                  time (mtime) of an object
-                                                  does not change when
-                                                  decrypted. set this flag to
-                                                  update the mtime. useful for
-                                                  in-place decryption when
-                                                  objects would not otherwise
-                                                  be overwritten due to
-                                                  matching timestamps
-    --fail-if-not-encrypted                       by default, if an object is
-                                                  not encrypted, it will be
-                                                  passed through the filter
-                                                  chain untouched. set this
-                                                  flag to fail the object if it
-                                                  is not encrypted
-
-CAS Single Blob Extractor (cas-extractor)
-    Extracts a single blob from each CAS clip (must use CAS source). If more
-    than one blob is found in a clip, an error is thrown and the clip will not
-    be migrated. Please specify what should be used as the relative path/name
-    of each object: the clip ID (CA of the clip), the value of a tag attribute,
-    or provided in the source list file (in CSV format:
-    {clip-id},{relative-path}). Tag attributes will be migrated as user
-    metadata, but names are limited to the US-ASCII charset - choose an
-    appropriate behavior for migrating invalid attribute names. NOTE: When
-    changing protocols, applications must be updated to integrate with the new
-    protocol and database references may need updating to use the new object
-    identifiers.
-    --attribute-name-behavior <attribute-name-behavior>   Indicate how to
-                                                          handle attribute name
-                                                          characters outside
-                                                          US-ASCII charset.
-                                                          When bad characters
-                                                          are encountered, you
-                                                          can fail the clip
-                                                          (don't migrate clip),
-                                                          skip moving the bad
-                                                          attribute name as
-                                                          user metadata (still
-                                                          migrating clip) or
-                                                          replace bad attribute
-                                                          name characters with
-                                                          '-' (still migrating
-                                                          clip). If character
-                                                          replacement is
-                                                          necessary, original
-                                                          attribute names will
-                                                          be saved in the
-                                                          "x-emc-invalid-meta-n
-                                                          ames" field as a
-                                                          comma-delimited list
-    --no-missing-blobs-are-empty-files                    By default, if a clip
-                                                          does not have a blob
-                                                          and meets all other
-                                                          criteria, it will be
-                                                          treated as an empty
-                                                          file. Disable this to
-                                                          fail the clip in that
-                                                          case
-    --path-attribute <path-attribute-name>                The name of the tag
-                                                          attribute that holds
-                                                          the path. Use with
-                                                          pathSource: Attribute
-    --path-source <path-source>                           Identifies where the
-                                                          path information for
-                                                          the object is stored.
-                                                          Can be pulled from
-                                                          the source list file
-                                                          as the 2nd CSV
-                                                          column, or from an
-                                                          attribute value
-                                                          somewhere in the
-                                                          clip, or it can just
-                                                          be the clip ID (CA).
-                                                          Default is the clip
-                                                          ID
-
-DX Extraction Filter (dx-extractor)
-    Extracts DX file data directly from the backing storage system. NOTE: this
-    filter requires a specifically formatted CSV file as the source list file.
-    The format is:
-    [source-id],[relative-path-name],[cifs-ecs-encoding],[original-name],[file-
-    attributes],[security-descriptor]
-    --no-file-metadata-required   by default, file metadata must be extracted
-                                  from the origin filesystem and provided in
-                                  the source file list. this is the only way to
-                                  get the attributes/security info
-
-CUA Extraction Filter (cua-extractor)
-    Extracts CUA files directly from CAS clips (must use CAS source). NOTE:
-    this filter requires a specifically formatted CSV file as the source list
-    file. For NFS, the format is:
-    [source-id],[relative-path-name],NFS,[uid],[gid],[mode],[mtime],[ctime],[at
-    ime],[symlink-target]For CIFS, the format is:
-    [source-id],[relative-path-name],[cifs-ecs-encoding],[original-name],[file-
-    attributes],[security-descriptor]
-    --no-file-metadata-required   by default, file metadata must be extracted
-                                  from the origin filesystem and provided in
-                                  the source file list. this is the only way to
-                                  get the attributes/security info
-
-Metadata Filter (metadata)
-    Allows adding regular and listable (Atmos only) metadata to each object.
-    --add-listable-metadata <name=value>       Adds listable metadata to every
-                                               object. You can specify multiple
-                                               name/value pairs by repeating
-                                               the CLI option or using multiple
-                                               lines in the UI form.
-    --add-metadata <name=value>                Adds regular metadata to every
-                                               object. You can specify multiple
-                                               name/value pairs by repeating
-                                               the CLI option or using multiple
-                                               lines in the UI form.
-    --change-metadata-keys <oldName=newName>   Changes metadata keys on every
-                                               object. You can specify multiple
-                                               old/new key names by repeating
-                                               the CLI option or using multiple
-                                               lines in the UI form.
-    --remove-all-user-metadata                 Removes *all* user metadata from
-                                               every object.
-    --remove-metadata <name,name,...>          Removes metadata from every
-                                               object. You can specify multiple
-                                               names by repeating the CLI
-                                               option or using multiple lines
-                                               in the UI form.
-
 ACL Mapper (acl-mapping)
     The ACL Mapper will map ACLs from the source system to the target using a
     provided mapping file. The mapping file should be ordered by priority and
@@ -1188,6 +1066,36 @@ If you wish to migrate ACLs with your data, you will always need this plugin
                                                     specific user grants
                                                     instead
 
+ID Logging Filter (id-logging)
+    Logs the input and output Object IDs to a file. These IDs are specific to
+    the source and target plugins
+    --id-log-file <path-to-file>   The path to the file to log IDs to
+
+Metadata Filter (metadata)
+    Allows adding regular and listable (Atmos only) metadata to each object.
+    --add-listable-metadata <name=value>       Adds listable metadata to every
+                                               object. You can specify multiple
+                                               name/value pairs by repeating
+                                               the CLI option or using multiple
+                                               lines in the UI form.
+    --add-metadata <name=value>                Adds regular metadata to every
+                                               object. You can specify multiple
+                                               name/value pairs by repeating
+                                               the CLI option or using multiple
+                                               lines in the UI form.
+    --change-metadata-keys <oldName=newName>   Changes metadata keys on every
+                                               object. You can specify multiple
+                                               old/new key names by repeating
+                                               the CLI option or using multiple
+                                               lines in the UI form.
+    --remove-all-user-metadata                 Removes *all* user metadata from
+                                               every object.
+    --remove-metadata <name,name,...>          Removes metadata from every
+                                               object. You can specify multiple
+                                               names by repeating the CLI
+                                               option or using multiple lines
+                                               in the UI form.
+
 Override Mimetype (override-mimetype)
     This plugin allows you to override the default mimetype of objects getting
     transferred. It is useful for instances where the mimetype of an object
@@ -1198,59 +1106,6 @@ Override Mimetype (override-mimetype)
                                      overwritten regardless of its prior value
     --override-mimetype <mimetype>   Specifies the mimetype to use when an
                                      object has no default mimetype
-
-Shell Command Filter (shell-command)
-    Executes a shell command for each object transferred. The command will be
-    given one or two arguments, depending on when it is executed: the source
-    identifier is always the first argument. The target identifier is the
-    second argument only if the command is executed after sending the object to
-    the target (otherwise it will be null). By default, the command will
-    execute before sending the object to the target storage, but that can be
-    changed by setting the executeAfterSending option.
-    --execute-after-sending             Specifies whether the shell command
-                                        should be executed after sending the
-                                        object to the target storage. By
-                                        default it is executed before sending
-                                        the object
-    --no-fail-on-non-zero-exit          By default, any non-zero exit status
-                                        from the command will cause the object
-                                        to fail the sync. Disable this option
-                                        to allow a non-zero status to be marked
-                                        a success. Note: if executeAfterSending
-                                        is false (default) and the command
-                                        returns a non-zero exit status, the
-                                        object will not be sent to the target
-    --retry-on-fail                     By default, if failOnNonZeroExit is
-                                        true, a failure of the script is
-                                        flagged as NOT retryable. If you script
-                                        failures to be retried, set this to
-                                        true
-    --shell-command <path-to-command>   The shell command to execute
-
-ID Logging Filter (id-logging)
-    Logs the input and output Object IDs to a file. These IDs are specific to
-    the source and target plugins
-    --id-log-file <path-to-file>   The path to the file to log IDs to
-
-Path Sharding Filter (path-sharding)
-    Shards the relative path of an object based on the MD5 of the existing path
-    (i.e. "a1/fe/my-identifier"). Useful when migrating a flat list of many
-    identifiers to a filesystem to prevent overloading directories
-    --shard-count <shard-count>   The number of shard directories (a value of 2
-                                  means two levels of subdirectories, each
-                                  containing a set of hex characters from the
-                                  MD5). I.e. a path "my-identifier" with
-                                  shardCount of 2 and shardSize of 2 would
-                                  change to "28/24/my-identifier"
-    --shard-size <shard-size>     The number of hexadecimal characters in each
-                                  shard directory (a value of 2 would mean each
-                                  subdirectory name has 2 hex characters). I.e.
-                                  a path "my-identifier" with shardCount of 2
-                                  and shardSize of 2 would change to
-                                  "28/24/my-identifier"
-    --upper-case                  By default, shard directories will be in
-                                  lower-case. Enable this to make them
-                                  upper-case
 
 Path Mapping Filter (path-mapping)
     Maps object paths between source and target. The mapping can be specified
@@ -1366,22 +1221,215 @@ Path Mapping Filter (path-mapping)
                                                               using them in a
                                                               real migration
 
-Restore File Attributes (restore-file-attributes)
-    This plugin will restore POSIX file attributes that were previously
-    preserved in metadata on the object
-    --no-fail-on-parse-error   by default, if an error occurs parsing the
-                               attribute metadata, this will fail the object.
-                               disable this to only show a warning in that case
+Path Sharding Filter (path-sharding)
+    Shards the relative path of an object based on the MD5 of the existing path
+    (i.e. "a1/fe/my-identifier"). Useful when migrating a flat list of many
+    identifiers to a filesystem to prevent overloading directories
+    --shard-count <shard-count>   The number of shard directories (a value of 2
+                                  means two levels of subdirectories, each
+                                  containing a set of hex characters from the
+                                  MD5). I.e. a path "my-identifier" with
+                                  shardCount of 2 and shardSize of 2 would
+                                  change to "28/24/my-identifier"
+    --shard-size <shard-size>     The number of hexadecimal characters in each
+                                  shard directory (a value of 2 would mean each
+                                  subdirectory name has 2 hex characters). I.e.
+                                  a path "my-identifier" with shardCount of 2
+                                  and shardSize of 2 would change to
+                                  "28/24/my-identifier"
+    --upper-case                  By default, shard directories will be in
+                                  lower-case. Enable this to make them
+                                  upper-case
 
-Restore Preserved ACLs (restore-acl)
-    This plugin will read preserved ACLs from user metadata and restore them to
-    each object
+Shell Command Filter (shell-command)
+    Executes a shell command for each object transferred. The command will be
+    given one or two arguments, depending on when it is executed: the source
+    identifier is always the first argument. The target identifier is the
+    second argument only if the command is executed after sending the object to
+    the target (otherwise it will be null). By default, the command will
+    execute before sending the object to the target storage, but that can be
+    changed by setting the executeAfterSending option.
+    --execute-after-sending             Specifies whether the shell command
+                                        should be executed after sending the
+                                        object to the target storage. By
+                                        default it is executed before sending
+                                        the object
+    --no-fail-on-non-zero-exit          By default, any non-zero exit status
+                                        from the command will cause the object
+                                        to fail the sync. Disable this option
+                                        to allow a non-zero status to be marked
+                                        a success. Note: if executeAfterSending
+                                        is false (default) and the command
+                                        returns a non-zero exit status, the
+                                        object will not be sent to the target
+    --retry-on-fail                     By default, if failOnNonZeroExit is
+                                        true, a failure of the script is
+                                        flagged as NOT retryable. If you script
+                                        failures to be retried, set this to
+                                        true
+    --shell-command <path-to-command>   The shell command to execute
 
+CAS Single Blob Extractor (cas-extractor)
+    Extracts a single blob from each CAS clip (must use CAS source). If more
+    than one blob is found in a clip, an error is thrown and the clip will not
+    be migrated. Please specify what should be used as the relative path/name
+    of each object: the clip ID (CA of the clip), the value of a tag attribute,
+    or provided in the source list file (in CSV format:
+    {clip-id},{relative-path}). Tag attributes will be migrated as user
+    metadata, but names are limited to the US-ASCII charset - choose an
+    appropriate behavior for migrating invalid attribute names. NOTE: When
+    changing protocols, applications must be updated to integrate with the new
+    protocol and database references may need updating to use the new object
+    identifiers.
+    --attribute-name-behavior <attribute-name-behavior>   Indicate how to
+                                                          handle attribute name
+                                                          characters outside
+                                                          US-ASCII charset.
+                                                          When bad characters
+                                                          are encountered, you
+                                                          can fail the clip
+                                                          (don't migrate clip),
+                                                          skip moving the bad
+                                                          attribute name as
+                                                          user metadata (still
+                                                          migrating clip) or
+                                                          replace bad attribute
+                                                          name characters with
+                                                          '-' (still migrating
+                                                          clip). If character
+                                                          replacement is
+                                                          necessary, original
+                                                          attribute names will
+                                                          be saved in the
+                                                          "x-emc-invalid-meta-n
+                                                          ames" field as a
+                                                          comma-delimited list
+    --no-missing-blobs-are-empty-files                    By default, if a clip
+                                                          does not have a blob
+                                                          and meets all other
+                                                          criteria, it will be
+                                                          treated as an empty
+                                                          file. Disable this to
+                                                          fail the clip in that
+                                                          case
+    --path-attribute <path-attribute-name>                The name of the tag
+                                                          attribute that holds
+                                                          the path. Use with
+                                                          pathSource: Attribute
+    --path-source <path-source>                           Identifies where the
+                                                          path information for
+                                                          the object is stored.
+                                                          Can be pulled from
+                                                          the source list file
+                                                          as the 2nd CSV
+                                                          column, or from an
+                                                          attribute value
+                                                          somewhere in the
+                                                          clip, or it can just
+                                                          be the clip ID (CA).
+                                                          Default is the clip
+                                                          ID
 
-Preserve File Attributes (preserve-file-attributes)
-    This plugin will read and preserve POSIX file attributes as metadata on the
-    object
+CUA Extraction Filter (cua-extractor)
+    Extracts CUA files directly from CAS clips (must use CAS source). NOTE:
+    this filter requires a specifically formatted CSV file as the source list
+    file. For NFS, the format is:
+    [source-id],[relative-path-name],NFS,[uid],[gid],[mode],[mtime],[ctime],[at
+    ime],[symlink-target]For CIFS, the format is:
+    [source-id],[relative-path-name],[cifs-ecs-encoding],[original-name],[file-
+    attributes],[security-descriptor]
+    --no-file-metadata-required   by default, file metadata must be extracted
+                                  from the origin filesystem and provided in
+                                  the source file list. this is the only way to
+                                  get the attributes/security info
 
+DX Extraction Filter (dx-extractor)
+    Extracts DX file data directly from the backing storage system. NOTE: this
+    filter requires a specifically formatted CSV file as the source list file.
+    The format is:
+    [source-id],[relative-path-name],[cifs-ecs-encoding],[original-name],[file-
+    attributes],[security-descriptor]
+    --no-file-metadata-required   by default, file metadata must be extracted
+                                  from the origin filesystem and provided in
+                                  the source file list. this is the only way to
+                                  get the attributes/security info
+
+CIFS-ECS Ingest Filter (cifs-ecs-ingester)
+    Ingests CIFS attribute and security descriptor metadata so it is compatible
+    with CIFS-ECS. NOTE: typically, this filter requires a specifically
+    formatted CSV file as the source list file. The format is:
+    [source-id],[relative-path-name],[cifs-ecs-encoding],[original-name],[file-
+    attributes],[security-descriptor]
+    --no-file-metadata-required   by default, file metadata must be extracted
+                                  from the source CIFS share and provided in
+                                  the source file list. this is the only way to
+                                  get the CIFS security descriptor and extended
+                                  attributes. you can disable this if you are
+                                  ingesting from a GeoDrive Atmos subtenant
+
+Decryption Filter (decrypt)
+    Decrypts object data using the Atmos Java SDK encryption standard
+    (https://community.emc.com/docs/DOC-34465). This method uses envelope
+    encryption where each object has its own symmetric key that is itself
+    encrypted using the master asymmetric key. As such, there are additional
+    metadata fields added to the object that are required for decrypting
+    --decrypt-keystore <keystore-file>            required. the .jks keystore
+                                                  file that holds the
+                                                  decryption keys. which key to
+                                                  use is actually stored in the
+                                                  object metadata
+    --decrypt-keystore-pass <keystore-password>   the keystore password
+    --decrypt-update-mtime                        by default, the modification
+                                                  time (mtime) of an object
+                                                  does not change when
+                                                  decrypted. set this flag to
+                                                  update the mtime. useful for
+                                                  in-place decryption when
+                                                  objects would not otherwise
+                                                  be overwritten due to
+                                                  matching timestamps
+    --fail-if-not-encrypted                       by default, if an object is
+                                                  not encrypted, it will be
+                                                  passed through the filter
+                                                  chain untouched. set this
+                                                  flag to fail the object if it
+                                                  is not encrypted
+
+Encryption Filter (encrypt)
+    Encrypts object data using the Atmos Java SDK encryption standard
+    (https://community.emc.com/docs/DOC-34465). This method uses envelope
+    encryption where each object has its own symmetric key that is itself
+    encrypted using the master asymmetric key. As such, there are additional
+    metadata fields added to the object that are required for decrypting. Note
+    that currently, metadata is not encrypted
+    --encrypt-force-strong                        256-bit cipher strength is
+                                                  always used if available.
+                                                  this option will stop
+                                                  operations if strong ciphers
+                                                  are not available
+    --encrypt-key-alias <encrypt-key-alias>       the alias of the master
+                                                  encryption key within the
+                                                  keystore
+    --encrypt-keystore <keystore-file>            the .jks keystore file that
+                                                  holds the master encryption
+                                                  key
+    --encrypt-keystore-pass <keystore-password>   the keystore password
+    --encrypt-update-mtime                        by default, the modification
+                                                  time (mtime) of an object
+                                                  does not change when
+                                                  encrypted. set this flag to
+                                                  update the mtime. useful for
+                                                  in-place encryption when
+                                                  objects would not otherwise
+                                                  be overwritten due to
+                                                  matching timestamps
+    --fail-if-encrypted                           by default, if an object is
+                                                  already encrypted using this
+                                                  method, it will be passed
+                                                  through the filter chain
+                                                  untouched. set this flag to
+                                                  fail the object if it is
+                                                  already encrypted
 
 Local Cache (local-cache)
     Writes each object to a local cache directory before writing to the target.
@@ -1398,16 +1446,20 @@ Preserve ACLs (preserve-acl)
     object
 
 
-CIFS-ECS Ingest Filter (cifs-ecs-ingester)
-    Ingests CIFS attribute and security descriptor metadata so it is compatible
-    with CIFS-ECS. NOTE: typically, this filter requires a specifically
-    formatted CSV file as the source list file. The format is:
-    [source-id],[relative-path-name],[cifs-ecs-encoding],[original-name],[file-
-    attributes],[security-descriptor]
-    --no-file-metadata-required   by default, file metadata must be extracted
-                                  from the source CIFS share and provided in
-                                  the source file list. this is the only way to
-                                  get the CIFS security descriptor and extended
-                                  attributes. you can disable this if you are
-                                  ingesting from a GeoDrive Atmos subtenant
+Preserve File Attributes (preserve-file-attributes)
+    This plugin will read and preserve POSIX file attributes as metadata on the
+    object
+
+
+Restore Preserved ACLs (restore-acl)
+    This plugin will read preserved ACLs from user metadata and restore them to
+    each object
+
+
+Restore File Attributes (restore-file-attributes)
+    This plugin will restore POSIX file attributes that were previously
+    preserved in metadata on the object
+    --no-fail-on-parse-error   by default, if an error occurs parsing the
+                               attribute metadata, this will fail the object.
+                               disable this to only show a warning in that case
 ```
