@@ -6,7 +6,7 @@ To use the UI over https, you must have an SSL certificate installed on the VM. 
 1. Generate a new certificate and private key:
     * `sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/pki/tls/private/localhost.key -out /etc/pki/tls/certs/localhost.crt`
 1. Answer the questions appropriately
-    * You can use the VM's hostname, or `localhost` as the CN (Common Name)
+    * You can use the VM's hostname, IP, or `localhost` as the CN (Common Name)
     * Leave the email address blank
 1. If you are **not** using the service installation, or the default Apache SSL configuration on CentOS, you may need to move/rename the `.key` and `.crt` files and/or tweak the Apache conf file
     * See [this guide](https://www.digitalocean.com/community/tutorials/how-to-create-an-ssl-certificate-on-apache-for-centos-7#step-three-set-up-the-certificate), or appropriate documentation for your release of Apache
