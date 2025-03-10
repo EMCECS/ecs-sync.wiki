@@ -10,7 +10,7 @@
 * [[Running a Sync]]
 * [[Troubleshooting]]
 * [[Full CLI Syntax|CLI-Syntax]]
-* [[Testing Data Throughput]]
+<!-- * [[Testing Data Throughput]] -->
 
 ### The UI
 * [[Initializing the UI]]
