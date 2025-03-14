@@ -23,8 +23,8 @@ The installation scripts will install a number of dependencies, including Sqlite
     - Change directories to the distribution folder.
     - As root (or with `sudo`), run OS configuration script:
        - run `ova/configure-centos.sh` for CentOS.
-       - run `ova/configure-rhel.sh` for RHEL.
-       - run `ova/configure-sles.sh` for SLES.
+       - run `ova/configure-rhel.sh` for RHEL 8 or later.
+       - run `ova/configure-sles.sh` for SLES 12 or later.
     - At some point, you will be guided through the `mysql_secure_installation` script.  There is no mySQL root password by default; you should set one.
     - You will be prompted again for the mySQL root password to create the ecs-sync DB user.
 1. Run the ecs-sync install script.
