@@ -8,7 +8,7 @@ All storage plugins and filters are supported in the UI.  Any type of configurat
 
 The installation scripts will install a number of dependencies, including Sqlite, MariaDB (OSS mySQL), Java, some standard analysis tools, etc.  The procedure for preparing a VM and running these scripts is outlined below.
 
-1. Create a 64-bit Linux VM (CentOS or RHEL 6.4+ is supported).
+1. Create a 64-bit Linux VM (CentOS, RHEL 6.4+ or SLES 12+ is supported).
     - Ideally, the VM should have at least 8 vCores and 16GB memory, but the biggest requirement is to maximize the network pipe to both the source and the target.
     - Our internal deployments use CentOS 7 minimal.
     - The OS used for ecs-sync deployment and the software running on the OS shall be well maintained by the user to prevent security vulnerabilities.
@@ -21,7 +21,10 @@ The installation scripts will install a number of dependencies, including Sqlite
 1. Run the OS configuration script.
     - NOTE: RHEL & CentOS 6.x require manual execution of some tasks in this script.  If you are installing on an older OS that does not support systemd, use the corresponding sysV commands instead.
     - Change directories to the distribution folder.
-    - As root (or with `sudo`), run `ova/configure-centos.sh`.
+    - As root (or with `sudo`), run OS configuration script:
+       - run `ova/configure-centos.sh` for CentOS.
+       - run `ova/configure-rhel.sh` for RHEL.
+       - run `ova/configure-sles.sh` for SLES.
     - At some point, you will be guided through the `mysql_secure_installation` script.  There is no mySQL root password by default; you should set one.
     - You will be prompted again for the mySQL root password to create the ecs-sync DB user.
 1. Run the ecs-sync install script.
